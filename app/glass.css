@@ -49,6 +49,9 @@
   --map-ring: #6aa5ff;
   --map-light: #cfe3ff;
 
+  /* The light-mode blue reads at ~3:1 on navy; lift it for text. */
+  --grad-brand: linear-gradient(100deg, #6aa5ff, #5eead4);
+
   --manga-ink: rgb(230 238 251 / 0.06);
   --manga-paper: #0d0f14;
   --manga-line: #e6eefb;
