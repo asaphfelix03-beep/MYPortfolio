@@ -1,12 +1,12 @@
-import Navigation from "@/components/navigation";
-import Hero from "@/components/night/hero";
-import ProjectsSection from "@/components/projects/projects-section";
-import { ProfilSection } from "@/components/profil-section";
-import { DomainesSection } from "@/components/domaines-section";
-import ParcoursSection from "@/components/parcours-section";
-import ContactSection from "@/components/contact-section";
-import Footer from "@/components/footer";
-import { PageTransition } from "@/components/motion/page-transition";
+import { SiteHeader } from "@/components/glass/site-header";
+import { Hero } from "@/components/glass/hero";
+import { About } from "@/components/glass/about";
+import { Skills } from "@/components/glass/skills";
+import { ProjectsCoverflow } from "@/components/glass/projects-coverflow";
+import { Timeline } from "@/components/glass/timeline";
+import { Contact } from "@/components/glass/contact";
+import { GlassFooter } from "@/components/glass/footer";
+import { Dock } from "@/components/glass/dock";
 import { getCvInfo } from "@/lib/cv-file";
 import { site } from "@/lib/site";
 import { projects } from "@/lib/projects";
@@ -59,20 +59,19 @@ export default function Home() {
         // Static data built from lib/site.ts; nothing user-supplied.
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <Navigation cv={cv} />
+      <SiteHeader cv={cv} />
 
-      <PageTransition>
       <main id="contenu" tabIndex={-1} className="relative isolate overflow-x-clip outline-none">
         <Hero cv={cv} />
-        <ProfilSection />
-        <DomainesSection />
-        <ProjectsSection />
-        <ParcoursSection cv={cv} />
-        <ContactSection cv={cv} />
+        <About />
+        <Skills />
+        <ProjectsCoverflow />
+        <Timeline />
+        <Contact />
       </main>
-      </PageTransition>
 
-      <Footer cv={cv} />
+      <GlassFooter />
+      <Dock />
     </>
   );
 }

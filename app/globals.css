@@ -1,5 +1,5 @@
-/* Hallmark · theme: custom "rapport d'analyste" · genre: editorial-technical · posture: quiet navy report, one highlighter yellow · hero: the name set full width over a highlighter stroke, 5/7 split below · nav: glass pill, wordmark + one action · footer: navy card, wordmark over links · surface: cool paper #F4F6F8, navy ink #0F1E33, highlighter #FFD23F */
-/* Hallmark · critique: yellow is spent on actions, selection and the one highlighter stroke under the name; no gradient, no glow, borders over shadows. */
+/* Hallmark · theme: custom "verre bleu clair" · genre: playful-technical · posture: frosted glass panes over a pale sky, one blue-to-cyan signal · hero: 5/7 split, intro card left, 3D Africa map right that zooms on Côte d'Ivoire on scroll · nav: glass pill + bottom glass dock · footer: glass bar over a giant wordmark · surface: sky #EEF4FC, ink #0B1B33, blue #1F5FD6, cyan #0891B2 · modes: manga (ink + halftone), gaming (neon arcade, XP, Bug Hunter) */
+/* Hallmark · critique: the gradient is spent on the last word of the hero, the map and the wordmark only; glass panes stay quiet, every figure comes from lib/*.ts; waive 2a: blue-to-cyan, not purple-to-blue. */
 @import 'tailwindcss';
 @import 'tw-animate-css';
 
@@ -14,15 +14,15 @@
  * #0F1B2E 14.7:1; muted #9AA7BA 7.1:1; yellow 12.0:1.
  * ------------------------------------------------------------------ */
 :root {
-  --paper: #f4f6f8;
-  --paper-2: #e8ecf1;
-  --ink: #0f1e33;
-  --ink-2: #1b2b44;
+  --paper: #eef4fc;
+  --paper-2: #e2ecf8;
+  --ink: #0b1b33;
+  --ink-2: #16294a;
   --font-geo: var(--font-body);
-  --accent-fill: #ffd23f;
+  --accent-fill: #1f5fd6;
 
   --background: var(--paper);
-  --band: #eceff3;
+  --band: #e6eef9;
   --foreground: var(--ink);
   --card: #ffffff;
   --card-foreground: var(--ink);
@@ -33,19 +33,19 @@
   --secondary: var(--paper-2);
   --secondary-foreground: var(--ink);
   --muted: var(--paper-2);
-  --muted-foreground: #556275;
+  --muted-foreground: #4a5b74;
   --mute-2: #637083;
-  --accent: #23408e;
+  --accent: #1f5fd6;
   --accent-foreground: #ffffff;
   --destructive: #b42318;
   --destructive-foreground: #ffffff;
-  --border: #d3d9e1;
+  --border: #d2deee;
   /* Field strokes clear 3:1 against the card. */
   --input: #7c8797;
-  --ring: #23408e;
+  --ring: #1f5fd6;
 
-  --signal: #23408e;
-  --signal-soft: #fff1b8;
+  --signal: #1f5fd6;
+  --signal-soft: #dbe8ff;
   --violet: #23408e;
   --warm: #e0701f;
   --blue: #23408e;
@@ -58,7 +58,7 @@
   --h-iot: #1f8a5b;
   --h-creative: #c2416b;
   --h-spatial: #1e7fa8;
-  --grad-brand: linear-gradient(var(--accent), var(--accent));
+  --grad-brand: linear-gradient(100deg, #1f5fd6, #0891b2);
   --grad-cool: linear-gradient(120deg, var(--cyan), var(--signal));
 
   --chart-1: var(--blue);
@@ -93,15 +93,15 @@
   /* Depth from a crisp hairline, not a soft grey cloud. */
   --shadow-soft: 0 1px 0 rgb(15 30 51 / 0.06);
   --shadow-lift: 0 1px 0 rgb(15 30 51 / 0.06), 0 14px 30px -20px rgb(15 30 51 / 0.45);
-  --glass-bg: rgb(244 246 248 / 0.9);
-  --glass-shadow: 0 0 0 1px rgb(15 30 51 / 0.1), 0 10px 30px -20px rgb(15 30 51 / 0.4);
-  --btn-bg: var(--accent-fill);
-  --btn-fg: var(--ink);
-  --btn-bg-hover: var(--ink);
-  --btn-fg-hover: var(--accent-fill);
-  --on-accent: var(--ink);
+  --glass-bg: rgb(255 255 255 / 0.58);
+  --glass-shadow: 0 0 0 1px rgb(255 255 255 / 0.75), 0 12px 32px -14px rgb(31 95 214 / 0.28);
+  --btn-bg: var(--accent);
+  --btn-fg: #ffffff;
+  --btn-bg-hover: #16449e;
+  --btn-fg-hover: #ffffff;
+  --on-accent: #ffffff;
   /* The highlighter stroke under the owner's name. */
-  --mark: var(--accent-fill);
+  --mark: #cfe0ff;
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
@@ -112,30 +112,30 @@
 /* Night mode, chosen with the header toggle or inherited from the system:
  * the same report printed on deep navy, yellow kept for actions. */
 :root.dark {
-  --background: #0f1b2e;
-  --band: #0c1726;
-  --foreground: #e9edf3;
-  --card: #16243a;
-  --card-foreground: #e9edf3;
-  --popover: #16243a;
-  --popover-foreground: #e9edf3;
-  --primary: #e9edf3;
-  --primary-foreground: #0f1b2e;
-  --secondary: #1b2b44;
-  --secondary-foreground: #e9edf3;
-  --muted: #1b2b44;
-  --muted-foreground: #9aa7ba;
+  --background: #070f1d;
+  --band: #0a1426;
+  --foreground: #e6eefb;
+  --card: #0f1c33;
+  --card-foreground: #e6eefb;
+  --popover: #0f1c33;
+  --popover-foreground: #e6eefb;
+  --primary: #e6eefb;
+  --primary-foreground: #070f1d;
+  --secondary: #13233f;
+  --secondary-foreground: #e6eefb;
+  --muted: #13233f;
+  --muted-foreground: #97a8c2;
   --mute-2: #7a89a0;
-  --accent: #ffd23f;
-  --accent-foreground: #0f1b2e;
+  --accent: #6aa5ff;
+  --accent-foreground: #06101f;
   --destructive: #ff8a7a;
   --destructive-foreground: #0f1b2e;
-  --border: #263753;
+  --border: #1d3050;
   --input: #7c8aa0;
-  --ring: #ffd23f;
+  --ring: #6aa5ff;
 
-  --signal: #ffd23f;
-  --signal-soft: #2e3a2a;
+  --signal: #6aa5ff;
+  --signal-soft: #12264a;
   --violet: #b9c6ff;
   --blue: #9fb4ff;
   --cyan: #7dd3fc;
@@ -150,12 +150,12 @@
 
   --shadow-soft: 0 0 0 1px rgb(233 237 243 / 0.05);
   --shadow-lift: 0 0 0 1px rgb(233 237 243 / 0.1), 0 18px 40px -22px rgb(0 0 0 / 0.8);
-  --glass-bg: rgb(22 36 58 / 0.9);
-  --glass-shadow: 0 0 0 1px rgb(233 237 243 / 0.1), 0 18px 44px -18px rgb(0 0 0 / 0.6);
-  --btn-bg-hover: #e9edf3;
-  --btn-fg-hover: #0f1b2e;
+  --glass-bg: rgb(15 28 51 / 0.55);
+  --glass-shadow: 0 0 0 1px rgb(150 190 255 / 0.12), 0 18px 44px -18px rgb(0 0 0 / 0.7);
+  --btn-bg-hover: #9cc2ff;
+  --btn-fg-hover: #06101f;
   /* Light letters over yellow fail contrast; a cobalt stroke keeps them at 8:1. */
-  --mark: #2a4aa3;
+  --mark: #1d3a73;
 
   color-scheme: dark;
 }
@@ -175,12 +175,12 @@
   --secondary-foreground: #e9edf3;
   --muted: #1b2b44;
   --muted-foreground: #9aa7ba;
-  --accent: #ffd23f;
-  --accent-foreground: #0b1626;
+  --accent: #6aa5ff;
+  --accent-foreground: #06101f;
   --destructive: #ff8a7a;
   --border: #263753;
   --input: #7c8aa0;
-  --ring: #ffd23f;
+  --ring: #6aa5ff;
   --blue: #9fb4ff;
   --violet: #b9c6ff;
   --cyan: #7dd3fc;
@@ -196,22 +196,22 @@
 /* The highlighter surface: navy carries everything on it (11.6:1). */
 .theme-accent {
   --background: var(--accent-fill);
-  --foreground: var(--ink);
+  --foreground: #ffffff;
   --card: var(--paper);
   --card-foreground: var(--ink);
-  --primary: var(--ink);
+  --primary: #ffffff;
   --primary-foreground: var(--accent-fill);
-  --muted-foreground: #4a3f12;
-  --accent: var(--ink);
+  --muted-foreground: #dbe8ff;
+  --accent: #ffffff;
   --accent-foreground: var(--accent-fill);
-  --destructive: #8a1c12;
-  --border: rgb(15 30 51 / 0.25);
-  --input: var(--ink);
-  --ring: var(--ink);
-  --btn-bg: var(--ink);
+  --destructive: #ffd2cc;
+  --border: rgb(255 255 255 / 0.3);
+  --input: #ffffff;
+  --ring: #ffffff;
+  --btn-bg: #ffffff;
   --btn-fg: var(--accent-fill);
-  --btn-bg-hover: #ffffff;
-  --btn-fg-hover: var(--ink);
+  --btn-bg-hover: var(--ink);
+  --btn-fg-hover: #ffffff;
   color-scheme: light;
   background-color: var(--background);
   color: var(--foreground);

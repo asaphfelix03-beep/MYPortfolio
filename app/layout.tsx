@@ -1,14 +1,15 @@
 import type { Metadata, Viewport } from 'next'
 import { Analytics } from '@vercel/analytics/next'
-import { Bricolage_Grotesque, Geist_Mono, Source_Serif_4 } from 'next/font/google'
+import { Bangers, Bricolage_Grotesque, Geist_Mono, Press_Start_2P, Source_Serif_4 } from 'next/font/google'
 import { site } from '@/lib/site'
 import { INTRO_FLAG, MOTION_FAILSAFE_MS } from '@/lib/motion'
 import { SmoothScroll } from '@/components/motion/smooth-scroll'
-import { Cursor } from '@/components/motion/cursor'
 import { Loader } from '@/components/motion/loader'
-import { ScrollProgress } from '@/components/motion/scroll-progress'
-import { Spotlight } from '@/components/motion/spotlight'
+import { ModesProvider } from '@/components/glass/modes'
+import { GamingHud } from '@/components/glass/gaming-hud'
+import { MangaBackdrop } from '@/components/glass/manga-backdrop'
 import './globals.css'
+import './glass.css'
 
 // "Analyst report" faces: Bricolage Grotesque for titles and interface,
 // Source Serif 4 for long reading, Geist Mono for code. Self-hosted by
@@ -25,6 +26,24 @@ const serif = Source_Serif_4({
   axes: ['opsz'],
   variable: '--font-serif',
   display: 'swap',
+})
+
+// Mode faces: pixel type for Gaming, a comic display face for Manga. Not
+// preloaded, since most visits never switch mode.
+const pixel = Press_Start_2P({
+  subsets: ['latin'],
+  weight: '400',
+  variable: '--font-pixel',
+  display: 'swap',
+  preload: false,
+})
+
+const manga = Bangers({
+  subsets: ['latin'],
+  weight: '400',
+  variable: '--font-manga',
+  display: 'swap',
+  preload: false,
 })
 
 const mono = Geist_Mono({
@@ -94,14 +113,14 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#f4f6f8' },
-    { media: '(prefers-color-scheme: dark)', color: '#0f1b2e' },
+    { media: '(prefers-color-scheme: light)', color: '#eef4fc' },
+    { media: '(prefers-color-scheme: dark)', color: '#070f1d' },
   ],
   colorScheme: 'light dark',
 }
 
 // Runs before first paint so a stored or system dark theme never flashes light.
-const themeScript = `try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}`
+const themeScript = `try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark');var m=localStorage.getItem('mode');if(m==='manga'||m==='gaming')document.documentElement.classList.add(m)}catch(e){}`
 
 // Also before first paint: html.motion lets the CSS hold the hero in its
 // entrance pose and html.intro shows the curtain. Without JavaScript or with
@@ -118,21 +137,21 @@ export default function RootLayout({
     // data-scroll-behavior tells Next to suspend the CSS smooth scroll
     // during route changes; without it, arriving on /#section from a
     // project page overshot the section by several hundred pixels.
-    <html lang="fr" className={`${sans.variable} ${serif.variable} ${mono.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang="fr" className={`${sans.variable} ${serif.variable} ${mono.variable} ${pixel.variable} ${manga.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript + ';' + motionScript }} />
       </head>
       <body className="bg-background pb-20 text-foreground antialiased md:pb-0">
-        <Loader />
-        <ScrollProgress />
-        <a href="#contenu" className="skip-link">
-          Aller au contenu
-        </a>
-        {children}
-        <SmoothScroll />
-        <Cursor />
-        <Spotlight />
-        <div aria-hidden className="grain" />
+        <ModesProvider>
+          <Loader />
+          <a href="#contenu" className="skip-link">
+            Aller au contenu
+          </a>
+          <MangaBackdrop />
+          {children}
+          <GamingHud />
+          <SmoothScroll />
+        </ModesProvider>
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>
