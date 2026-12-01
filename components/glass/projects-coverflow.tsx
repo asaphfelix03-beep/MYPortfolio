@@ -5,6 +5,7 @@ import { useRef, useState } from "react";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { ProjectVisual } from "@/components/projects/project-visual";
 import { projects } from "@/lib/projects";
+import { SecPill } from "./section-head";
 
 /**
  * The projects as a 3D coverflow: the current one faces the visitor, the
@@ -33,9 +34,12 @@ export function ProjectsCoverflow() {
     <section id="projets" className="g-section" aria-labelledby="projets-title">
       <div className="g-container">
         <div className="g-head g-head-row">
-          <h2 id="projets-title" className="h-section" data-reveal="">
-            Réalisations
-          </h2>
+          <div>
+            <SecPill n="03">Réalisations</SecPill>
+            <h2 id="projets-title" className="h-section" data-reveal="">
+              Ce que j&apos;ai <span className="grad-text">construit</span>
+            </h2>
+          </div>
           <div className="cf-nav">
             <button type="button" className="icon-btn glass" onClick={() => go(active - 1)} aria-label="Projet précédent">
               <ChevronLeft size={20} aria-hidden />

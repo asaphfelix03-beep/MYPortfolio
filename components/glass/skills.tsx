@@ -1,5 +1,6 @@
 import { Brain, Code2, Database, Server, ShieldCheck } from "lucide-react";
 import { levels, skillDomains, type SkillLevel } from "@/lib/skills";
+import { SecPill } from "./section-head";
 
 const icons: Record<string, typeof Brain> = {
   cyber: ShieldCheck,
@@ -34,8 +35,9 @@ export function Skills() {
     <section id="domaines" className="g-section" aria-labelledby="domaines-title">
       <div className="g-container">
         <div className="g-head">
+          <SecPill n="02">Domaines</SecPill>
           <h2 id="domaines-title" className="h-section" data-reveal="">
-            Cinq domaines, chaque compétence avec sa preuve
+            Cinq domaines, <span className="grad-text">chaque compétence avec sa preuve</span>
           </h2>
           <ul className="ring-legend" data-reveal="">
             {(Object.keys(levels) as SkillLevel[]).map((l) => (

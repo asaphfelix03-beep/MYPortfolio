@@ -1,12 +1,19 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef } from "react";
-import { ArrowDown, Download, MapPin } from "lucide-react";
+import { ArrowDown, Download, MapPin, Send } from "lucide-react";
+import { brandIcons } from "@/lib/brand-icons";
 import { site, type CvInfo } from "@/lib/site";
 import { AfricaMap } from "./africa-map";
 
 /** Tools that appear in at least one published project (lib/projects.ts). */
 const chips = ["Python", "Neo4j", "Wazuh", "Docker", "scikit-learn", "Next.js"];
+
+/** Floating logos around the map: tools used in the projects, in one ink colour. */
+const floats = ["Python", "Docker", "pandas", "Jupyter", "PostgreSQL", "React"]
+  .map((t) => brandIcons.find((b) => b.title === t))
+  .filter((b) => b !== undefined);
 
 /**
  * The opening: an intro card in glass beside the 3D map of Africa. The
@@ -52,8 +59,25 @@ export function Hero({ cv }: { cv: CvInfo }) {
           <AfricaMap progress={progress} />
         </div>
 
+        <ul className="hero-float" aria-hidden>
+          {floats.map((b, i) => (
+            <li key={b.title} className="glass" style={{ "--i": i } as React.CSSProperties}>
+              <svg viewBox="0 0 24 24" focusable="false">
+                <path d={b.path} />
+              </svg>
+              <span>{b.title}</span>
+            </li>
+          ))}
+        </ul>
+
         <div className="hero-inner">
           <div className="glass hero-card" data-hero-card="">
+            <p className="hero-hello">
+              <span className="hero-hello-avatar">
+                <Image src="/images/asaph-photo.webp" alt="" fill sizes="32px" className="object-cover object-top" />
+              </span>
+              Bonjour, je suis
+            </p>
             <h1 id="hero-title" className="hero-title">
               <span className="hero-name">{site.shortName}</span>
               <span className="grad-text hero-role">Cybersécurité &amp; intelligence artificielle</span>
@@ -70,6 +94,10 @@ export function Hero({ cv }: { cv: CvInfo }) {
                 <Download size={17} aria-hidden />
                 Télécharger le CV
                 <span className="sr-only">, PDF {cv.size}</span>
+              </a>
+              <a href="#contact" className="btn btn-outline">
+                <Send size={17} aria-hidden />
+                Me contacter
               </a>
             </div>
             <ul className="hero-chips" aria-label="Outils utilisés dans les projets">

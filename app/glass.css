@@ -17,6 +17,10 @@
   --map-ring: #1f5fd6;
   --map-light: #ffffff;
 
+  --online-green: #16a34a;
+  --whatsapp: #128c4a;
+  --heart: #dc2626;
+
   --manga-ink: rgb(11 27 51 / 0.07);
   --manga-paper: #fbfbf7;
   --manga-line: #0b1b33;
@@ -48,6 +52,10 @@
   --map-dot: #7dd3fc;
   --map-ring: #6aa5ff;
   --map-light: #cfe3ff;
+
+  --online-green: #4ade80;
+  --whatsapp: #1fa855;
+  --heart: #f87171;
 
   /* The light-mode blue reads at ~3:1 on navy; lift it for text. */
   --grad-brand: linear-gradient(100deg, #6aa5ff, #5eead4);
@@ -134,6 +142,7 @@ body {
 .cert-links a:focus-visible,
 .skill-proof:focus-visible,
 .cf-index a:focus-visible,
+.to-top:focus-visible,
 .g-footer a:focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: 3px;
@@ -194,6 +203,9 @@ body {
 }
 
 .pill-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
   font-size: var(--fs-meta);
   color: var(--muted-foreground);
   white-space: nowrap;
@@ -1615,9 +1627,357 @@ html.gaming .dock-wrap {
   bottom: max(12px, var(--safe-bottom));
 }
 
+/* ---- Section pills, live dot ------------------------------------- */
+
+.sec-pill {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  width: fit-content;
+  padding: 0.3rem 0.85rem 0.3rem 0.3rem;
+  border-radius: 999px;
+  background: var(--glass-bg);
+  box-shadow: var(--glass-shadow);
+  font-size: var(--fs-meta);
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.sec-num {
+  display: grid;
+  place-items: center;
+  min-width: 1.9rem;
+  height: 1.9rem;
+  padding-inline: 0.4rem;
+  border-radius: 999px;
+  background: var(--grad-brand);
+  color: var(--on-accent);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.live-dot {
+  position: relative;
+  flex: none;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 999px;
+  background: var(--online-green);
+}
+
+html.motion .live-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--online-green);
+  animation: live-ping 2s var(--ease-out) infinite;
+}
+
+@keyframes live-ping {
+  75%,
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+/* ---- Hero additions ----------------------------------------------- */
+
+.hero-hello {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--muted-foreground);
+  font-weight: 500;
+}
+
+.hero-hello-avatar {
+  position: relative;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  overflow: hidden;
+  box-shadow: 0 0 0 2px var(--card), 0 0 0 3px var(--accent);
+}
+
+.hero-float {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .hero-float {
+    display: block;
+    position: absolute;
+    inset: 0 0 0 40%;
+    z-index: 1;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    pointer-events: none;
+  }
+  .hero-float li {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.45rem 0.8rem;
+    border-radius: 999px;
+    font-size: var(--fs-meta);
+    font-weight: 600;
+    color: var(--foreground);
+    opacity: calc(1 - var(--p, 0) * 1.6);
+  }
+  .hero-float svg {
+    width: 1.1rem;
+    height: 1.1rem;
+    fill: var(--accent);
+  }
+  .hero-float li:nth-child(1) { top: 16%; left: 8%; }
+  .hero-float li:nth-child(2) { top: 12%; right: 10%; }
+  .hero-float li:nth-child(3) { top: 44%; right: 4%; }
+  .hero-float li:nth-child(4) { bottom: 22%; right: 14%; }
+  .hero-float li:nth-child(5) { bottom: 14%; left: 12%; }
+  .hero-float li:nth-child(6) { top: 46%; left: 2%; }
+  html.motion .hero-float li {
+    animation: float-bob 6s var(--ease-in-out) infinite;
+    animation-delay: calc(var(--i) * -1s);
+  }
+}
+
+@keyframes float-bob {
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* ---- Profil bento ------------------------------------------------- */
+
+.about-bento {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 0.75rem;
+}
+
+.about-where,
+.about-box {
+  padding: 1.1rem 1.2rem;
+  display: grid;
+  gap: 0.7rem;
+  align-content: start;
+}
+
+.about-where {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+}
+
+.about-where > span:last-child {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.about-where span span:not(.about-clock):not(.live-dot) {
+  color: var(--muted-foreground);
+}
+
+.about-pin,
+.obj-icon {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: var(--radius-m);
+  background: var(--grad-brand);
+  color: var(--on-accent);
+}
+
+.about-box h3 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--foreground);
+}
+
+.about-clock {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.25rem;
+}
+
+/* ---- Objectif ----------------------------------------------------- */
+
+.obj-card {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding: clamp(1.6rem, 4vw, 3rem);
+  display: grid;
+  justify-items: center;
+  gap: 1.1rem;
+  text-align: center;
+}
+
+.obj-icon {
+  width: 3.4rem;
+  height: 3.4rem;
+}
+
+.obj-card .sec-pill {
+  justify-self: center;
+}
+
+.obj-lead {
+  max-width: 40rem;
+}
+
+.obj-points {
+  width: 100%;
+  margin: 0.4rem 0 0.6rem;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 0.75rem;
+  text-align: left;
+}
+
+.obj-points li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 0.65rem;
+  row-gap: 0.15rem;
+  align-items: start;
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-m);
+  background: var(--glass-bg);
+  box-shadow: var(--glass-shadow);
+}
+
+.obj-points li > svg {
+  grid-row: span 2;
+  margin-top: 0.15rem;
+  color: var(--accent);
+}
+
+.obj-points li > span {
+  grid-column: 2;
+  font-size: var(--fs-meta);
+  color: var(--muted-foreground);
+}
+
+/* ---- Contact additions -------------------------------------------- */
+
+.c-profile {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1rem 1.1rem;
+}
+
+.c-profile > span:last-child {
+  display: grid;
+  gap: 0.15rem;
+  font-size: var(--fs-meta);
+  color: var(--muted-foreground);
+}
+
+.c-profile strong {
+  font-size: 1rem;
+  color: var(--foreground);
+}
+
+.c-avatar {
+  position: relative;
+  flex: none;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.c-online {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--foreground);
+  font-weight: 600;
+}
+
+.contact-icon[data-wa] {
+  background: var(--whatsapp);
+  color: var(--on-accent);
+}
+
+.c-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.c-actions .btn {
+  justify-self: auto;
+}
+
+/* ---- Footer, back to top ------------------------------------------ */
+
+.g-heart {
+  color: var(--heart);
+}
+
+.to-top {
+  position: fixed;
+  right: var(--gutter);
+  bottom: calc(var(--tabbar-space) + 0.5rem);
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 999px;
+  color: var(--accent);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(12px);
+  transition: opacity 0.25s var(--ease-out), transform 0.25s var(--ease-out);
+}
+
+.to-top[data-shown] {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+
+/* ---- Timeline, alternating ---------------------------------------- */
+
+@media (min-width: 900px) {
+  .tl {
+    padding-left: 0;
+  }
+  .tl::before {
+    left: 50%;
+    margin-left: -1px;
+  }
+  .tl-item {
+    width: calc(50% - 2.25rem);
+  }
+  .tl-item:nth-child(even) {
+    margin-left: auto;
+  }
+  .tl-item:nth-child(odd) .tl-node {
+    left: auto;
+    right: -3.35rem;
+  }
+  .tl-item:nth-child(even) .tl-node {
+    left: -3.35rem;
+  }
+}
+
 /* ---- Reduced motion ---------------------------------------------- */
 
 @media (prefers-reduced-motion: reduce) {
+  .to-top,
   .hero-card,
   .hero-arrival,
   .cf-item,
@@ -1632,7 +1992,9 @@ html.gaming .dock-wrap {
     transition: none;
   }
   .toast,
-  .hero-scroll {
+  .hero-scroll,
+  .live-dot::after,
+  .hero-float li {
     animation: none;
   }
   .skill-card:hover,

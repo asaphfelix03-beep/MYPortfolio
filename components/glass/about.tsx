@@ -1,10 +1,10 @@
-"use client";
-
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { MapPin } from "lucide-react";
 import { certifications, issuerCount, languages, qualities } from "@/lib/parcours";
 import { projects, publicRepoCount } from "@/lib/projects";
 import { site } from "@/lib/site";
+import { AbidjanTime } from "./abidjan-clock";
+import { SecPill } from "./section-head";
 
 const facts = [
   { value: projects.length, label: "projets documentés" },
@@ -12,23 +12,6 @@ const facts = [
   { value: certifications.length, label: "certifications" },
   { value: issuerCount, label: "organismes certificateurs" },
 ];
-
-/** Abidjan's time, ticking: the visitor sees when a reply is likely. */
-function AbidjanClock() {
-  const [now, setNow] = useState<string | null>(null);
-  useEffect(() => {
-    const fmt = new Intl.DateTimeFormat("fr-FR", { timeZone: "Africa/Abidjan", hour: "2-digit", minute: "2-digit" });
-    const tick = () => setNow(fmt.format(new Date()));
-    tick();
-    const id = window.setInterval(tick, 15_000);
-    return () => window.clearInterval(id);
-  }, []);
-  return (
-    <p className="about-clock">
-      Heure à {site.city} : <time suppressHydrationWarning>{now ?? "…"}</time>
-    </p>
-  );
-}
 
 export function About() {
   return (
@@ -45,8 +28,9 @@ export function About() {
         </div>
 
         <div className="about-body">
+          <SecPill n="01">À propos</SecPill>
           <h2 id="profil-title" className="h-section" data-reveal="">
-            Sécuriser les systèmes, faire parler les données
+            Sécuriser les systèmes, <span className="grad-text">faire parler les données</span>
           </h2>
           <p className="lead about-lead" data-reveal="">
             Étudiant en {site.level} de cybersécurité et d&apos;intelligence artificielle à l&apos;{site.school.short}, je
@@ -63,10 +47,23 @@ export function About() {
             ))}
           </dl>
 
-          <div className="about-meta" data-reveal="">
-            <div>
+          <div className="about-bento" data-reveal="">
+            <div className="glass about-where">
+              <span className="about-pin" aria-hidden>
+                <MapPin size={20} />
+              </span>
+              <span>
+                <strong>Basé à {site.city}</strong>
+                <span>{site.country}</span>
+                <span className="about-clock">
+                  <span className="live-dot" aria-hidden />
+                  Il est <AbidjanTime /> à {site.city}
+                </span>
+              </span>
+            </div>
+            <div className="glass about-box">
               <h3>Langues</h3>
-              <ul>
+              <ul className="about-tags">
                 {languages.map((l) => (
                   <li key={l.name}>
                     {l.name}, {l.level.toLowerCase()}
@@ -74,7 +71,7 @@ export function About() {
                 ))}
               </ul>
             </div>
-            <div>
+            <div className="glass about-box">
               <h3>Qualités</h3>
               <ul className="about-tags">
                 {qualities.map((q) => (
@@ -83,7 +80,6 @@ export function About() {
               </ul>
             </div>
           </div>
-          <AbidjanClock />
         </div>
       </div>
     </section>

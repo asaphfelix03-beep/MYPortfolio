@@ -1,5 +1,6 @@
 import { Award, BriefcaseBusiness, ExternalLink, GraduationCap } from "lucide-react";
 import { certifications, education, experience, participations } from "@/lib/parcours";
+import { SecPill } from "./section-head";
 
 /**
  * Parcours: one vertical line, experience then education, newest first,
@@ -11,8 +12,9 @@ export function Timeline() {
     <section id="parcours" className="g-section" aria-labelledby="parcours-title">
       <div className="g-container">
         <div className="g-head">
+          <SecPill n="04">Parcours</SecPill>
           <h2 id="parcours-title" className="h-section" data-reveal="">
-            Parcours
+            Formation <span className="grad-text">&amp; expérience</span>
           </h2>
         </div>
 

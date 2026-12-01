@@ -23,7 +23,10 @@ export function SiteHeader({ cv }: { cv: CvInfo }) {
           </span>
           <span className="pill-name">
             <span className="pill-title">{site.shortName}</span>
-            <span className="pill-status">Disponible pour un stage</span>
+            <span className="pill-status">
+              <span className="live-dot" aria-hidden />
+              Disponible pour un stage
+            </span>
           </span>
           <span className="sr-only">, retour à l&apos;accueil</span>
         </a>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { FolderGit2, GraduationCap, House, Layers, Mail, UserRound } from "lucide-react";
+import { FolderGit2, GraduationCap, House, Layers, Mail, Target, UserRound } from "lucide-react";
 import { sections, type SectionId } from "@/lib/site";
 
 const icons: Record<SectionId, typeof House> = {
@@ -10,6 +10,7 @@ const icons: Record<SectionId, typeof House> = {
   domaines: Layers,
   projets: FolderGit2,
   parcours: GraduationCap,
+  objectif: Target,
   contact: Mail,
 };
 

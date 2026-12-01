@@ -4,7 +4,9 @@ import { About } from "@/components/glass/about";
 import { Skills } from "@/components/glass/skills";
 import { ProjectsCoverflow } from "@/components/glass/projects-coverflow";
 import { Timeline } from "@/components/glass/timeline";
+import { Objective } from "@/components/glass/objective";
 import { Contact } from "@/components/glass/contact";
+import { BackToTop } from "@/components/glass/back-to-top";
 import { GlassFooter } from "@/components/glass/footer";
 import { Dock } from "@/components/glass/dock";
 import { getCvInfo } from "@/lib/cv-file";
@@ -67,11 +69,13 @@ export default function Home() {
         <Skills />
         <ProjectsCoverflow />
         <Timeline />
+        <Objective />
         <Contact />
       </main>
 
       <GlassFooter />
       <Dock />
+      <BackToTop />
     </>
   );
 }

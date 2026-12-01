@@ -29,8 +29,9 @@ export function GlassFooter() {
       </div>
       <div className="g-container g-footer-row">
         <p>
-          © {year} {site.name}
+          Conçu avec <span className="g-heart" aria-hidden>♥</span> par {site.name}
         </p>
+        <p>© {year}, tous droits réservés</p>
         <a href={site.links.source} target="_blank" rel="noreferrer">
           Code source du site
           <span className="sr-only"> (nouvel onglet)</span>
