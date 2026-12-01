@@ -1861,6 +1861,9 @@ html.motion .live-dot::after {
   color: var(--accent);
 }
 
+.obj-points li strong {
+  display: block;
+}
 .obj-points li > span {
   grid-column: 2;
   font-size: var(--fs-meta);
