@@ -1,4 +1,5 @@
 import { Brain, Code2, Database, Server, ShieldCheck } from "lucide-react";
+import { findBrand } from "@/lib/brand-match";
 import { levels, skillDomains, type SkillLevel } from "@/lib/skills";
 import { SecPill } from "./section-head";
 
@@ -30,15 +31,23 @@ function Ring({ level }: { level: SkillLevel }) {
   );
 }
 
+/** Every skill as one tile, in domain order: the tool's own mark when it has one, else the domain's icon. */
+const tiles = skillDomains.flatMap((d) => d.skills.map((s) => ({ ...s, domain: d.id, brand: findBrand(s.name) })));
+
 export function Skills() {
   return (
     <section id="domaines" className="g-section" aria-labelledby="domaines-title">
       <div className="g-container">
         <div className="g-head">
-          <SecPill n="02">Domaines</SecPill>
+          <SecPill n="03" jp="技術">
+            Compétences
+          </SecPill>
           <h2 id="domaines-title" className="h-section" data-reveal="">
-            Cinq domaines, <span className="grad-text">chaque compétence avec sa preuve</span>
+            Mes Compétences
           </h2>
+          <p className="lead" data-reveal="">
+            Chaque compétence avec sa preuve : le projet, le cours ou la certification qui la porte.
+          </p>
           <ul className="ring-legend" data-reveal="">
             {(Object.keys(levels) as SkillLevel[]).map((l) => (
               <li key={l}>
@@ -52,42 +61,51 @@ export function Skills() {
           </ul>
         </div>
 
-        <div className="skill-grid">
-          {skillDomains.map((d) => {
-            const Icon = icons[d.id] ?? Code2;
+        <ul className="sk-grid" data-reveal="">
+          {tiles.map((s) => {
+            const Icon = icons[s.domain] ?? Code2;
+            const proof = s.proofs[0];
             return (
-              <article key={d.id} className="glass skill-card" data-reveal="">
-                <header>
-                  <span className="skill-icon">
-                    <Icon size={20} aria-hidden />
-                  </span>
-                  <h3>{d.title}</h3>
-                </header>
-                <p className="skill-desc">{d.description}</p>
-                <ul className="skill-list">
-                  {d.skills.map((s) => {
-                    const proof = s.proofs[0];
-                    return (
-                      <li key={s.name}>
-                        <Ring level={s.level} />
-                        <span className="skill-name">
-                          {s.name}
-                          <span className="sr-only">, {levels[s.level].label}</span>
-                        </span>
-                        {proof?.href ? (
-                          <a href={proof.href} className="skill-proof">
-                            {proof.label}
-                          </a>
-                        ) : proof ? (
-                          <span className="skill-proof">{proof.label}</span>
-                        ) : null}
-                      </li>
-                    );
-                  })}
-                </ul>
-              </article>
+              <li key={`${s.domain}-${s.name}`} className="glass sk-tile">
+                <span className="sk-icon" aria-hidden>
+                  {s.brand ? (
+                    <svg viewBox="0 0 24 24" focusable="false">
+                      <path d={s.brand.path} />
+                    </svg>
+                  ) : (
+                    <Icon size={22} />
+                  )}
+                </span>
+                <span className="sk-name">{s.name}</span>
+                <span className="sk-level">
+                  <Ring level={s.level} />
+                  {levels[s.level].label}
+                </span>
+                {proof?.href ? (
+                  <a href={proof.href} className="sk-proof">
+                    {proof.label}
+                  </a>
+                ) : proof ? (
+                  <span className="sk-proof">{proof.label}</span>
+                ) : null}
+              </li>
             );
           })}
+        </ul>
+
+        <div className="sk-domains" data-reveal="">
+          <h3>Autres domaines d&apos;expertise</h3>
+          <ul>
+            {skillDomains.map((d) => {
+              const Icon = icons[d.id] ?? Code2;
+              return (
+                <li key={d.id} className="glass">
+                  <Icon size={16} aria-hidden />
+                  {d.title}
+                </li>
+              );
+            })}
+          </ul>
         </div>
       </div>
     </section>

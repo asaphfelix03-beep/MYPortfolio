@@ -2,10 +2,20 @@
 
 import Link from "next/link";
 import { useRef, useState } from "react";
-import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowRight, Check, ChevronLeft, ChevronRight, ExternalLink } from "lucide-react";
 import { ProjectVisual } from "@/components/projects/project-visual";
-import { projects } from "@/lib/projects";
+import { GithubIcon } from "@/components/ui/brand";
+import { projects, type Project } from "@/lib/projects";
+import { site } from "@/lib/site";
 import { SecPill } from "./section-head";
+
+/** The address shown in each card's browser bar: the live site, else the repository. */
+const hostOf = (p: Project) => {
+  const href = p.links.demo?.href ?? p.links.repo;
+  if (!href) return "";
+  const u = new URL(href);
+  return (u.host + u.pathname).replace(/^www\./, "").replace(/\/$/, "");
+};
 
 /**
  * The projects as a 3D coverflow: the current one faces the visitor, the
@@ -35,10 +45,16 @@ export function ProjectsCoverflow() {
       <div className="g-container">
         <div className="g-head g-head-row">
           <div>
-            <SecPill n="03">Réalisations</SecPill>
+            <SecPill n="02" jp="作品">
+              Réalisations
+            </SecPill>
             <h2 id="projets-title" className="h-section" data-reveal="">
-              Ce que j&apos;ai <span className="grad-text">construit</span>
+              Mes Projets
             </h2>
+            <p className="cf-lead" data-reveal="">
+              <span className="cf-count">{n} projets</span>
+              Chaque projet expose sa méthode et ses résultats.
+            </p>
           </div>
           <div className="cf-nav">
             <button type="button" className="icon-btn glass" onClick={() => go(active - 1)} aria-label="Projet précédent">
@@ -87,10 +103,26 @@ export function ProjectsCoverflow() {
                     onClick={() => go(i)}
                     aria-label={`Afficher ${proj.title}`}
                   >
+                    <span className="cf-bar" aria-hidden>
+                      <span className="cf-bar-dots">
+                        <i />
+                        <i />
+                        <i />
+                      </span>
+                      <span className="cf-bar-url">{hostOf(proj)}</span>
+                    </span>
                     <span className="cf-visual">
                       <ProjectVisual project={proj} priority={i === 0} />
                     </span>
                     <span className="cf-title">{proj.title}</span>
+                    <span className="cf-card-meta">
+                      <span className="cf-card-cat">{proj.category}</span>
+                      {proj.technologies.slice(0, 3).map((t) => (
+                        <span key={t} className="cf-card-tag">
+                          {t}
+                        </span>
+                      ))}
+                    </span>
                   </button>
                 </li>
               );
@@ -115,6 +147,7 @@ export function ProjectsCoverflow() {
         <article className="glass cf-detail" aria-live="polite">
           <div className="cf-detail-head">
             <p className="cf-cat">
+              <span className="cf-num">{String(active + 1).padStart(2, "0")}</span>
               {p.category}, {p.year}
               {p.status ? <span className="cf-status">{p.status}</span> : null}
             </p>
@@ -133,17 +166,53 @@ export function ProjectsCoverflow() {
           ) : (
             <p className="cf-summary">{p.summary}</p>
           )}
+          {p.highlights?.items.length ? (
+            <div className="cf-features">
+              <h4>Fonctionnalités clés</h4>
+              <ul>
+                {p.highlights.items.slice(0, 4).map((it) => (
+                  <li key={it}>
+                    <Check size={16} aria-hidden />
+                    {it}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
           <ul className="cf-tech" aria-label="Technologies">
             {p.technologies.map((t) => (
               <li key={t}>{t}</li>
             ))}
           </ul>
-          <Link href={`/projets/${p.slug}`} className="btn btn-primary cf-more">
-            Lire l&apos;étude de cas
-            <span className="sr-only"> : {p.title}</span>
-            <ArrowRight size={17} aria-hidden />
-          </Link>
+          <div className="cf-actions">
+            <Link href={`/projets/${p.slug}`} className="btn btn-primary cf-more">
+              Lire l&apos;étude de cas
+              <span className="sr-only"> : {p.title}</span>
+              <ArrowRight size={17} aria-hidden />
+            </Link>
+            {p.links.demo ? (
+              <a href={p.links.demo.href} target="_blank" rel="noopener noreferrer" className="btn btn-outline">
+                <ExternalLink size={17} aria-hidden />
+                Voir le site
+                <span className="sr-only"> {p.title} (nouvel onglet)</span>
+              </a>
+            ) : p.links.repo ? (
+              <a href={p.links.repo} target="_blank" rel="noopener noreferrer" className="btn btn-outline">
+                <GithubIcon size={17} />
+                Voir le dépôt
+                <span className="sr-only"> {p.title} (nouvel onglet)</span>
+              </a>
+            ) : null}
+          </div>
         </article>
+
+        <p className="cf-more-gh">
+          <a href={site.links.github} target="_blank" rel="noopener noreferrer" className="btn btn-outline">
+            <GithubIcon size={17} />
+            Voir plus sur GitHub
+            <span className="sr-only"> (nouvel onglet)</span>
+          </a>
+        </p>
 
         <nav aria-label="Toutes les réalisations" className="cf-index">
           <ol>

@@ -10,6 +10,7 @@ import { BackToTop } from "@/components/glass/back-to-top";
 import { GlassFooter } from "@/components/glass/footer";
 import { Dock } from "@/components/glass/dock";
 import { ScrollVars } from "@/components/glass/scroll-vars";
+import { TechMarquee } from "@/components/glass/tech-marquee";
 import { getCvInfo } from "@/lib/cv-file";
 import { site } from "@/lib/site";
 import { projects } from "@/lib/projects";
@@ -65,10 +66,11 @@ export default function Home() {
       <SiteHeader cv={cv} />
 
       <main id="contenu" tabIndex={-1} className="relative isolate overflow-x-clip outline-none">
-        <Hero cv={cv} />
+        <Hero />
+        <TechMarquee />
         <About />
-        <Skills />
         <ProjectsCoverflow />
+        <Skills />
         <Timeline />
         <Objective />
         <Contact cv={cv} />

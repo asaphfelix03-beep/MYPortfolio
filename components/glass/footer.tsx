@@ -1,3 +1,4 @@
+import { ArrowUp } from "lucide-react";
 import { site } from "@/lib/site";
 
 /** An Abidjan-like skyline drawn here from plain rectangles: lagoon towers, a bridge, palms. */
@@ -25,16 +26,23 @@ export function GlassFooter() {
     <footer className="g-footer">
       <div className="g-footer-art" aria-hidden>
         <Skyline />
-        <p className="g-wordmark">{site.name.split(" ")[0]}</p>
+        <p className="g-wordmark g-wordmark-outline">{site.name.split(" ")[0]}</p>
+        <p className="g-footer-kan" lang="ja">
+          セキュリティ ・ コートジボワール
+        </p>
       </div>
       <div className="g-container g-footer-row">
         <p>
           Conçu avec <span className="g-heart" aria-hidden>♥</span> par {site.name}
         </p>
-        <p>© {year}, tous droits réservés</p>
+        <p>© {year} Tous droits réservés</p>
         <a href={site.links.source} target="_blank" rel="noreferrer">
           Code source du site
           <span className="sr-only"> (nouvel onglet)</span>
+        </a>
+        <a href="#ouverture" className="g-top">
+          <ArrowUp size={16} aria-hidden />
+          Haut de page
         </a>
       </div>
     </footer>

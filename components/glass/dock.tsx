@@ -36,7 +36,7 @@ export function Dock() {
   return (
     <nav aria-label="Sections" className="dock-wrap">
       <ul className="glass dock">
-        {sections.map((s) => {
+        {sections.filter((s) => s.id !== "objectif").map((s) => {
           const Icon = icons[s.id];
           return (
             <li key={s.id}>

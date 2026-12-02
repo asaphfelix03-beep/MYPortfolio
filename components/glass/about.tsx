@@ -1,10 +1,14 @@
 import Image from "next/image";
-import { MapPin } from "lucide-react";
+import { Brain, Database, MapPin, ShieldCheck } from "lucide-react";
 import { certifications, issuerCount, languages, qualities } from "@/lib/parcours";
 import { projects, publicRepoCount } from "@/lib/projects";
 import { site } from "@/lib/site";
+import { skillDomains } from "@/lib/skills";
 import { AbidjanTime } from "./abidjan-clock";
+import { CountUp } from "./count-up";
 import { SecPill } from "./section-head";
+
+const focusIcons: Record<string, typeof ShieldCheck> = { cyber: ShieldCheck, data: Database, ia: Brain };
 
 const facts = [
   { value: projects.length, label: "projets documentés" },
@@ -25,12 +29,23 @@ export function About() {
             sizes="(min-width: 1024px) 360px, 80vw"
             className="object-cover object-top"
           />
+          <p className="about-badge glass">
+            <span className="about-badge-jp" lang="ja" aria-hidden>
+              学生
+            </span>
+            <span>
+              Étudiant, {site.level}
+              <small>{site.school.short}</small>
+            </span>
+          </p>
         </div>
 
         <div className="about-body">
-          <SecPill n="01">À propos</SecPill>
+          <SecPill n="01" jp="自己紹介">
+            À propos
+          </SecPill>
           <h2 id="profil-title" className="h-section" data-reveal="">
-            Sécuriser les systèmes, <span className="grad-text">faire parler les données</span>
+            Qui suis-je ?
           </h2>
           <p className="lead about-lead" data-reveal="">
             Étudiant en {site.level} de cybersécurité et d&apos;intelligence artificielle à l&apos;{site.school.short}, je
@@ -42,10 +57,27 @@ export function About() {
             {facts.map((f) => (
               <div key={f.label} className="glass about-fact">
                 <dt>{f.label}</dt>
-                <dd>{f.value}</dd>
+                <dd>
+                  <CountUp value={f.value} />
+                </dd>
               </div>
             ))}
           </dl>
+
+          <ul className="about-focus" data-reveal="" aria-label="Domaines principaux">
+            {skillDomains.slice(0, 3).map((d) => {
+              const Icon = focusIcons[d.id] ?? ShieldCheck;
+              return (
+                <li key={d.id} className="glass about-focus-card">
+                  <span className="about-focus-icon" aria-hidden>
+                    <Icon size={20} />
+                  </span>
+                  <h3>{d.title}</h3>
+                  <p>{d.description}</p>
+                </li>
+              );
+            })}
+          </ul>
 
           <div className="about-bento" data-reveal="">
             <div className="glass about-where">

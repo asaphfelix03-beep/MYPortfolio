@@ -19,7 +19,7 @@ export function Objective() {
           <span className="obj-icon" aria-hidden>
             <Target size={26} />
           </span>
-          <SecPill n="05">Objectif professionnel</SecPill>
+          <SecPill n="05" jp="目標">Objectif professionnel</SecPill>
           <h2 id="objectif-title" className="obj-statement" data-progress="" style={{ "--n": words.length } as React.CSSProperties}>
             {words.map((w, i) => (
               <span key={i} style={{ "--i": i } as React.CSSProperties}>

@@ -2,6 +2,9 @@ import { Award, BriefcaseBusiness, ExternalLink, GraduationCap } from "lucide-re
 import { certifications, education, experience, participations } from "@/lib/parcours";
 import { SecPill } from "./section-head";
 
+/** The last year named in a period, shown large on its card. */
+const yearOf = (period: string) => period.match(/\d{4}/g)?.at(-1) ?? "";
+
 /**
  * Parcours: one vertical line, experience then education, newest first,
  * then the certifications as a grid. The anchors #formation and
@@ -12,19 +15,23 @@ export function Timeline() {
     <section id="parcours" className="g-section" aria-labelledby="parcours-title">
       <div className="g-container">
         <div className="g-head">
-          <SecPill n="04">Parcours</SecPill>
+          <SecPill n="04" jp="経歴">Parcours</SecPill>
           <h2 id="parcours-title" className="h-section" data-reveal="">
             Formation <span className="grad-text">&amp; expérience</span>
           </h2>
         </div>
 
-        <ol className="tl" id="formation">
+        <ol className="tl" id="formation" data-progress="">
+          <li className="tl-group" data-reveal="">
+            <h3>Expérience</h3>
+          </li>
           {experience.map((x) => (
             <li key={x.title} className="tl-item" data-reveal="">
               <span className="tl-node" aria-hidden>
                 <BriefcaseBusiness size={16} />
               </span>
               <div className="glass tl-card">
+                <span className="tl-year" aria-hidden>{yearOf(x.period)}</span>
                 <p className="tl-period">{x.period}</p>
                 <h3>{x.title}</h3>
                 <p className="tl-org">{x.org.replace(" · ", ", ")}</p>
@@ -42,12 +49,16 @@ export function Timeline() {
               </div>
             </li>
           ))}
+          <li className="tl-group" data-reveal="">
+            <h3>Formations</h3>
+          </li>
           {education.map((e) => (
             <li key={e.title} className="tl-item" data-current={e.current || undefined} data-reveal="">
               <span className="tl-node" aria-hidden>
                 <GraduationCap size={16} />
               </span>
               <div className="glass tl-card">
+                <span className="tl-year" aria-hidden>{yearOf(e.period)}</span>
                 <p className="tl-period">
                   {e.period}
                   {e.current ? <span className="cf-status">En cours</span> : null}

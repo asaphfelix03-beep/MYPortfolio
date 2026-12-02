@@ -10,13 +10,17 @@ import { SecPill } from "./section-head";
 
 /** International number without "+" or spaces, the form wa.me expects. */
 const waNumber = site.phone.href.replace(/\D/g, "");
+const waHref = `https://wa.me/${waNumber}`;
 
-const channels = [
-  { label: "E-mail", value: site.email, href: `mailto:${site.email}`, Icon: Mail },
+const cards = [
+  { label: "Email", value: site.email, href: `mailto:${site.email}`, Icon: Mail },
   { label: "Téléphone", value: site.phone.display, href: site.phone.href, Icon: Phone },
-  { label: "WhatsApp", value: site.phone.display, href: `https://wa.me/${waNumber}`, Icon: MessageCircle, external: true, wa: true },
-  { label: "GitHub", value: "Dépôts publics", href: site.links.github, Icon: GithubIcon, external: true },
-  { label: "LinkedIn", value: "Profil", href: site.links.linkedin, Icon: LinkedinIcon, external: true },
+];
+
+const socials = [
+  { label: "GitHub", href: site.links.github, Icon: GithubIcon },
+  { label: "LinkedIn", href: site.links.linkedin, Icon: LinkedinIcon },
+  { label: "WhatsApp", href: waHref, Icon: MessageCircle, wa: true },
 ];
 
 type FieldId = "name" | "email" | "subject" | "message";
@@ -24,7 +28,8 @@ type FieldId = "name" | "email" | "subject" | "message";
 /**
  * Contact: a short form that opens the visitor's mail app or WhatsApp with
  * the message filled in (nothing is sent to a server, so no data is stored),
- * beside a profile card and the direct channels.
+ * beside the direct channels: WhatsApp first, then e-mail, phone, place and
+ * the social profiles.
  */
 export function Contact({ cv }: { cv: CvInfo }) {
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -60,11 +65,11 @@ export function Contact({ cv }: { cv: CvInfo }) {
     const x = form && read(form);
     if (!x) return;
     const text = `${x.subject ? `${x.subject}\n\n` : ""}${x.message}\n\n${x.name}, ${x.email}`;
-    window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+    window.open(`${waHref}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
   };
 
   const field = (id: FieldId, label: string, type = "text") => (
-    <div className="c-field">
+    <div className="c-field" data-wide={id === "subject" || id === "message" || undefined}>
       <label htmlFor={`c-${id}`}>{label}</label>
       {id === "message" ? (
         <textarea
@@ -94,88 +99,116 @@ export function Contact({ cv }: { cv: CvInfo }) {
 
   return (
     <section id="contact" className="g-section" aria-labelledby="contact-title">
-      <div className="g-container contact-grid">
-        <div className="contact-intro">
-          <SecPill n="06">Contact</SecPill>
+      <div className="g-container">
+        <div className="g-head g-head-center">
+          <SecPill n="06" jp="連絡">
+            Contact
+          </SecPill>
           <h2 id="contact-title" className="h-section" data-reveal="">
-            Vous avez un projet <span className="grad-text">ou une opportunité ?</span>
+            Me Contacter
           </h2>
-          <p className="lead" data-reveal="">
+          <p className="c-avail" data-reveal="">
+            <span className="live-dot" aria-hidden />
             {site.availability.sentence}
           </p>
-
-          <div className="glass c-profile" data-reveal="">
-            <span className="c-avatar">
-              <Image src="/images/asaph-photo.webp" alt="" fill sizes="56px" className="object-cover object-top" />
-            </span>
-            <span>
-              <strong>{site.name}</strong>
-              <span className="c-online">
-                <span className="live-dot" aria-hidden />
-                Disponible
-              </span>
-              <span>
-                {site.city}, il est <AbidjanTime />
-              </span>
-            </span>
-          </div>
-
-          <a href={cv.href} download={cv.downloadName} className="btn btn-outline" data-reveal="">
-            <Download size={17} aria-hidden />
-            {cv.label}
-          </a>
-
-          <ul className="contact-channels">
-            {channels.map(({ label, value, href, Icon, external, wa }) => (
-              <li key={label} data-reveal="">
-                <a
-                  href={href}
-                  className="glass contact-channel"
-                  {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
-                >
-                  <span className="contact-icon" data-wa={wa || undefined}>
-                    <Icon size={18} aria-hidden />
-                  </span>
-                  <span>
-                    <strong>{label}</strong>
-                    <span>{value}</span>
-                  </span>
-                  {external ? <span className="sr-only"> (nouvel onglet)</span> : null}
-                </a>
-              </li>
-            ))}
-            <li data-reveal="">
-              <div className="glass contact-channel">
-                <span className="contact-icon">
-                  <MapPin size={18} aria-hidden />
-                </span>
-                <span>
-                  <strong>Localisation</strong>
-                  <span>{site.location}</span>
-                </span>
-              </div>
-            </li>
-          </ul>
         </div>
 
-        <form className="glass contact-form" noValidate onSubmit={onSubmit} data-reveal="">
-          {field("name", "Nom")}
-          {field("email", "E-mail", "email")}
-          {field("subject", "Sujet")}
-          {field("message", "Message")}
-          <div className="c-actions">
-            <button type="submit" className="btn btn-primary">
-              <Send size={17} aria-hidden />
-              Préparer l&apos;e-mail
-            </button>
-            <button type="button" className="btn btn-outline c-wa" onClick={onWhatsApp}>
-              <MessageCircle size={17} aria-hidden />
-              Envoyer sur WhatsApp
+        <div className="contact-grid">
+          <form className="glass contact-form" noValidate onSubmit={onSubmit} data-reveal="">
+            <div className="c-form-head">
+              <span className="c-avatar">
+                <Image src="/images/asaph-photo.webp" alt="" fill sizes="48px" className="object-cover object-top" />
+              </span>
+              <div>
+                <h3>Vous avez un projet ou une opportunité ? N&apos;hésitez pas à me contacter !</h3>
+                <p>Écrivez votre message, puis choisissez comment l&apos;envoyer.</p>
+              </div>
+            </div>
+            <div className="c-fields">
+              {field("name", "Nom complet")}
+              {field("email", "Email", "email")}
+              {field("subject", "Sujet")}
+              {field("message", "Votre message")}
+            </div>
+            <div className="c-actions">
+              <button type="submit" className="btn btn-primary">
+                <Send size={17} aria-hidden />
+                Envoyer par email
+              </button>
+              <button type="button" className="btn btn-outline c-wa" onClick={onWhatsApp}>
+                <MessageCircle size={17} aria-hidden />
+                Envoyer sur WhatsApp
+                <span className="sr-only"> (nouvel onglet)</span>
+              </button>
+            </div>
+            <p className="c-note">Les boutons ouvrent votre messagerie ou WhatsApp, rien n&apos;est envoyé depuis ce site.</p>
+          </form>
+
+          <div className="c-direct">
+            <h3 className="c-direct-title" data-reveal="">
+              Contact direct
+            </h3>
+
+            <a href={waHref} target="_blank" rel="noreferrer" className="c-wa-card" data-reveal="">
+              <span className="c-wa-icon" aria-hidden>
+                <MessageCircle size={24} />
+              </span>
+              <span>
+                <strong>Écrivez-moi sur WhatsApp</strong>
+                <span>{site.phone.display}</span>
+              </span>
               <span className="sr-only"> (nouvel onglet)</span>
-            </button>
+            </a>
+
+            <ul className="c-cards">
+              {cards.map(({ label, value, href, Icon }) => (
+                <li key={label} data-reveal="">
+                  <a href={href} className="glass contact-channel">
+                    <span className="contact-icon">
+                      <Icon size={18} aria-hidden />
+                    </span>
+                    <span>
+                      <strong>{label}</strong>
+                      <span>{value}</span>
+                    </span>
+                  </a>
+                </li>
+              ))}
+              <li data-reveal="">
+                <div className="glass contact-channel">
+                  <span className="contact-icon">
+                    <MapPin size={18} aria-hidden />
+                  </span>
+                  <span>
+                    <strong>Localisation</strong>
+                    <span>
+                      {site.location}, il est <AbidjanTime />
+                    </span>
+                  </span>
+                </div>
+              </li>
+            </ul>
+
+            <div className="glass c-socials" data-reveal="">
+              <h4>Réseaux</h4>
+              <ul>
+                {socials.map(({ label, href, Icon, wa }) => (
+                  <li key={label}>
+                    <a href={href} target="_blank" rel="noreferrer" className="c-social" data-wa={wa || undefined}>
+                      <Icon size={18} aria-hidden />
+                      <span className="sr-only">{label} (nouvel onglet)</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <a href={cv.href} download={cv.downloadName} className="btn btn-primary c-cv">
+                <Download size={17} aria-hidden />
+                Mon CV
+                <span className="sr-only">, PDF {cv.size}</span>
+              </a>
+            </div>
           </div>
-          <p className="c-note">Les boutons ouvrent votre messagerie ou WhatsApp, rien n&apos;est envoyé depuis ce site.</p>
-        </form>
+        </div>
       </div>
     </section>
   );

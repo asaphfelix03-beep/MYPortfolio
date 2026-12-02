@@ -73,8 +73,8 @@ export type CvInfo = {
 export const sections = [
   { id: "ouverture", label: "Accueil" },
   { id: "profil", label: "Profil" },
-  { id: "domaines", label: "Domaines" },
-  { id: "projets", label: "Réalisations" },
+  { id: "projets", label: "Projets" },
+  { id: "domaines", label: "Compétences" },
   { id: "parcours", label: "Parcours" },
   { id: "objectif", label: "Objectif" },
   { id: "contact", label: "Contact" },

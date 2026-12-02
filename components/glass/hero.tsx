@@ -2,9 +2,9 @@
 
 import Image from "next/image";
 import { useEffect, useRef } from "react";
-import { ArrowDown, Download, MapPin, Send } from "lucide-react";
+import { ArrowDown, MapPin, Send } from "lucide-react";
 import { brandIcons } from "@/lib/brand-icons";
-import { site, type CvInfo } from "@/lib/site";
+import { site } from "@/lib/site";
 import { AfricaMap } from "./africa-map";
 
 /** Tools that appear in at least one published project (lib/projects.ts). */
@@ -22,7 +22,7 @@ const floats = ["Python", "Docker", "pandas", "Jupyter", "PostgreSQL", "React"]
  * d'Ivoire. The scroll position is shared with the map through a ref and
  * with CSS through `--p` (0 to 1).
  */
-export function Hero({ cv }: { cv: CvInfo }) {
+export function Hero() {
   const track = useRef<HTMLElement>(null);
   const progress = useRef(0);
 
@@ -76,24 +76,25 @@ export function Hero({ cv }: { cv: CvInfo }) {
               <span className="hero-hello-avatar">
                 <Image src="/images/asaph-photo.webp" alt="" fill sizes="32px" className="object-cover object-top" />
               </span>
-              Bonjour, je suis
+              <span>
+                Bonjour, je suis <strong className="hero-hello-name">{site.shortName}</strong>
+              </span>
+              <span className="hero-hello-jp" aria-hidden lang="ja">
+                こんにちは
+              </span>
             </p>
             <h1 id="hero-title" className="hero-title">
-              <span className="hero-name">{site.shortName}</span>
-              <span className="grad-text hero-role">Cybersécurité &amp; intelligence artificielle</span>
+              <span className="hero-name">Sécuriser les systèmes,</span>{" "}
+              <span className="grad-text hero-role">faire parler les données.</span>
             </h1>
+            <p className="hero-sub">Cybersécurité &amp; intelligence artificielle</p>
             <p className="hero-lead">
               Étudiant en {site.level} à l&apos;{site.school.short}, {site.school.city}. {site.availability.sentence}
             </p>
             <div className="hero-actions">
               <a href="#projets" className="btn btn-primary">
-                Voir les réalisations
+                Voir mes projets
                 <ArrowDown size={17} aria-hidden />
-              </a>
-              <a href={cv.href} download={cv.downloadName} className="btn btn-outline">
-                <Download size={17} aria-hidden />
-                Télécharger le CV
-                <span className="sr-only">, PDF {cv.size}</span>
               </a>
               <a href="#contact" className="btn btn-outline">
                 <Send size={17} aria-hidden />
@@ -111,10 +112,18 @@ export function Hero({ cv }: { cv: CvInfo }) {
         <div className="glass hero-arrival" aria-hidden>
           <MapPin size={18} />
           <span>
+            <span className="hero-arrival-jp" lang="ja">
+              コートジボワール
+            </span>
             <strong>{site.country}</strong>
             <span>{site.city}, 5,36° N 4,03° O</span>
           </span>
         </div>
+
+        <p className="hero-continent" aria-hidden>
+          <span lang="ja">アフリカ</span>
+          Afrique de l&apos;Ouest
+        </p>
 
         <p className="hero-scroll" aria-hidden>
           Faites défiler pour zoomer sur la Côte d&apos;Ivoire
