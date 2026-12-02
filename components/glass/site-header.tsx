@@ -1,13 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import { BookOpen, Download, Gamepad2 } from "lucide-react";
+import { BookOpen, Download } from "lucide-react";
 import { ThemeToggle } from "@/components/motion/theme-toggle";
 import { site, type CvInfo } from "@/lib/site";
 import { useModes, type Mode } from "./modes";
 
 /**
- * The floating glass pill: who, availability, the two display modes, the CV
+ * The floating glass pill: who, availability, the manga mode, the CV
  * and the theme. Fixed at the top on every screen size.
  */
 export function SiteHeader({ cv }: { cv: CvInfo }) {
@@ -25,7 +25,7 @@ export function SiteHeader({ cv }: { cv: CvInfo }) {
             <span className="pill-title">{site.shortName}</span>
             <span className="pill-status">
               <span className="live-dot" aria-hidden />
-              Disponible pour un stage
+              Disponible<span className="sr-only"> pour un stage</span>
             </span>
           </span>
           <span className="sr-only">, retour à l&apos;accueil</span>
@@ -41,16 +41,6 @@ export function SiteHeader({ cv }: { cv: CvInfo }) {
           >
             <BookOpen size={16} aria-hidden />
             <span className="mode-label">Manga</span>
-          </button>
-          <button
-            type="button"
-            className="mode-btn"
-            data-mode="gaming"
-            aria-pressed={mode === "gaming"}
-            onClick={() => toggle("gaming")}
-          >
-            <Gamepad2 size={16} aria-hidden />
-            <span className="mode-label">Gaming</span>
           </button>
           <a href={cv.href} download={cv.downloadName} className="pill-cv">
             <Download size={15} aria-hidden />

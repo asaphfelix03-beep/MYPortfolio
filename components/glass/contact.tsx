@@ -2,9 +2,9 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { Mail, MapPin, MessageCircle, Phone, Send } from "lucide-react";
+import { Download, Mail, MapPin, MessageCircle, Phone, Send } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/brand";
-import { site } from "@/lib/site";
+import { site, type CvInfo } from "@/lib/site";
 import { AbidjanTime } from "./abidjan-clock";
 import { SecPill } from "./section-head";
 
@@ -26,7 +26,7 @@ type FieldId = "name" | "email" | "subject" | "message";
  * the message filled in (nothing is sent to a server, so no data is stored),
  * beside a profile card and the direct channels.
  */
-export function Contact() {
+export function Contact({ cv }: { cv: CvInfo }) {
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   /** Validates the form; returns its values, or null after focusing the first error. */
@@ -119,6 +119,11 @@ export function Contact() {
               </span>
             </span>
           </div>
+
+          <a href={cv.href} download={cv.downloadName} className="btn btn-outline" data-reveal="">
+            <Download size={17} aria-hidden />
+            {cv.label}
+          </a>
 
           <ul className="contact-channels">
             {channels.map(({ label, value, href, Icon, external, wa }) => (

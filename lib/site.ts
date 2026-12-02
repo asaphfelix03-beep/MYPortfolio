@@ -22,10 +22,10 @@ export const site = {
   /** What the user is looking for, as stated on the site since September 2026. */
   availability: {
     sentence:
-      "Je cherche un stage de trois mois à partir de fin février 2027, en analyse de données ou en cybersécurité.",
-    short: "Stage de 3 mois dès fin février 2027",
+      "Je cherche un stage en analyse de données ou en cybersécurité.",
+    short: "Stage en analyse de données ou cybersécurité",
     /** Follows the word "Disponible" in the hero's bottom line. */
-    after: "pour un stage de 3 mois dès fin février 2027",
+    after: "pour un stage",
   },
   email: "asaphfelix02@gmail.com",
   phone: { display: "+225 01 53 06 91 11", href: "tel:+2250153069111" },

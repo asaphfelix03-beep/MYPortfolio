@@ -1,14 +1,17 @@
-import { ArrowRight, CalendarRange, GraduationCap, Target } from "lucide-react";
+import { ArrowRight, GraduationCap, Target } from "lucide-react";
 import { site } from "@/lib/site";
 import { SecPill } from "./section-head";
 
-/** What the visitor can offer: the internship sought, in one statement. */
+/**
+ * What the visitor can offer: the internship sought, as one large statement
+ * whose words darken as it scrolls through the viewport (see ScrollVars).
+ */
 export function Objective() {
   const points = [
-    { Icon: CalendarRange, label: "Période", value: site.availability.short },
     { Icon: Target, label: "Domaines visés", value: "Analyse de données, cybersécurité" },
     { Icon: GraduationCap, label: "Formation", value: `${site.level}, ${site.school.short} ${site.school.city}` },
   ];
+  const words = site.availability.sentence.split(" ");
   return (
     <section id="objectif" className="g-section" aria-labelledby="objectif-title">
       <div className="g-container">
@@ -16,11 +19,14 @@ export function Objective() {
           <span className="obj-icon" aria-hidden>
             <Target size={26} />
           </span>
-          <SecPill n="05">Objectif</SecPill>
-          <h2 id="objectif-title" className="h-section">
-            Un stage de trois mois, <span className="grad-text">dès fin février 2027</span>
+          <SecPill n="05">Objectif professionnel</SecPill>
+          <h2 id="objectif-title" className="obj-statement" data-progress="" style={{ "--n": words.length } as React.CSSProperties}>
+            {words.map((w, i) => (
+              <span key={i} style={{ "--i": i } as React.CSSProperties}>
+                {w}{" "}
+              </span>
+            ))}
           </h2>
-          <p className="lead obj-lead">{site.availability.sentence}</p>
           <ul className="obj-points">
             {points.map(({ Icon, label, value }) => (
               <li key={label}>

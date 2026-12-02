@@ -1,9 +1,8 @@
-/* Glass layer for the one-page portfolio: map, sections, modes, Bug Hunter. Stamp and critique live on lines 1-2 of globals.css. */
+/* Glass layer for the one-page portfolio: map, sections, manga mode. Stamp and critique live on lines 1-2 of globals.css. */
 
 /* ---- Tokens ------------------------------------------------------- */
 
 :root {
-  --face-pixel: var(--font-pixel), ui-monospace, monospace;
   --face-manga: var(--font-manga), var(--font-body), sans-serif;
 
   --sky-1: #dce9fb;
@@ -25,20 +24,6 @@
   --manga-paper: #fbfbf7;
   --manga-line: #0b1b33;
   --manga-dot: rgb(11 27 51 / 0.12);
-
-  --neon-bg: #050b16;
-  --neon-panel: rgb(10 22 44 / 0.72);
-  --neon-a: #5ce1ff;
-  --neon-b: #ff4dd8;
-  --neon-c: #7cff9b;
-  --neon-text: #e6f0ff;
-
-  --game-bg: #050b16;
-  --game-bug: #ff4d6d;
-  --game-star: #5ce1ff;
-  --game-core: #7cff9b;
-  --game-text: #e6f0ff;
-  --game-blade: #ffffff;
 }
 
 :root.dark {
@@ -135,8 +120,6 @@ body {
 .pill-id:focus-visible,
 .cf-dot:focus-visible,
 .cf:focus-visible,
-.hud-btn:focus-visible,
-.bh button:focus-visible,
 .contact-channel:focus-visible,
 .tl-link:focus-visible,
 .cert-links a:focus-visible,
@@ -161,12 +144,13 @@ body {
 
 .site-pill {
   pointer-events: auto;
-  max-width: 1100px;
+  width: fit-content;
+  max-width: 100%;
   margin-inline: auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
+  gap: clamp(0.5rem, 2vw, 1.5rem);
   padding: 0.4rem 0.45rem 0.4rem 0.45rem;
   border-radius: 999px;
 }
@@ -231,9 +215,14 @@ body {
   transition: background-color 0.2s ease, color 0.2s ease, transform 0.25s var(--ease-out);
 }
 
+.mode-btn {
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  color: var(--accent);
+}
+
 .mode-btn:hover,
 .pill-cv:hover {
-  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
 }
 
 .mode-btn[aria-pressed="true"] {
@@ -1299,216 +1288,6 @@ a.skill-proof {
   transform: translate(-50%, 0);
 }
 
-/* ---- Toasts + HUD (gaming) --------------------------------------- */
-
-.toasts {
-  position: fixed;
-  top: 5.25rem;
-  right: var(--gutter);
-  z-index: 60;
-  display: grid;
-  gap: 0.5rem;
-  width: min(20rem, calc(100vw - 2 * var(--gutter)));
-  pointer-events: none;
-}
-
-.toast {
-  display: grid;
-  gap: 0.15rem;
-  padding: 0.8rem 1rem;
-  font-size: 0.9rem;
-  animation: toast-in 0.45s var(--ease-out);
-}
-
-.toast span {
-  color: var(--muted-foreground);
-  font-size: var(--fs-meta);
-}
-
-@keyframes toast-in {
-  from {
-    opacity: 0;
-    transform: translateY(-10px) scale(0.97);
-  }
-}
-
-.hud {
-  position: fixed;
-  left: var(--gutter);
-  bottom: calc(max(12px, var(--safe-bottom)) + 4.5rem);
-  z-index: 49;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.6rem;
-  padding: 0.55rem 0.7rem;
-  border-radius: 14px;
-  background: var(--neon-panel);
-  color: var(--neon-text);
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--neon-a) 50%, transparent), 0 0 24px -6px var(--neon-a);
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
-}
-
-.hud-level {
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-}
-
-.hud-lv,
-.hud-xp {
-  font-family: var(--face-pixel);
-  font-size: 0.625rem;
-}
-
-.hud-xp {
-  color: color-mix(in srgb, var(--neon-text) 70%, transparent);
-}
-
-.hud-bar {
-  width: 7rem;
-  height: 0.55rem;
-  border-radius: 999px;
-  overflow: hidden;
-  background: rgb(255 255 255 / 0.12);
-}
-
-.hud-bar span {
-  display: block;
-  height: 100%;
-  background: linear-gradient(90deg, var(--neon-c), var(--neon-a));
-  transform-origin: left;
-  transition: transform 0.6s var(--ease-out);
-}
-
-.hud-actions {
-  display: flex;
-  gap: 0.35rem;
-}
-
-.hud-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  min-height: 2.25rem;
-  padding: 0.35rem 0.65rem;
-  border-radius: 10px;
-  color: var(--neon-text);
-  background: rgb(255 255 255 / 0.08);
-  font-size: 0.8rem;
-  font-weight: 600;
-  transition: background-color 0.2s ease, transform 0.2s var(--ease-out);
-}
-
-.hud-btn:hover {
-  background: rgb(255 255 255 / 0.16);
-}
-
-.hud-hunt {
-  background: var(--neon-b);
-  color: var(--neon-bg);
-}
-
-.hud-hunt:hover {
-  background: var(--neon-a);
-}
-
-/* ---- Bug Hunter overlay ------------------------------------------ */
-
-.bh {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  display: grid;
-  grid-template-rows: auto auto minmax(0, 1fr);
-  background: var(--game-bg);
-  color: var(--game-text);
-  outline: none;
-}
-
-.bh-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem 1.25rem;
-  padding: 0.75rem var(--gutter);
-  border-bottom: 1px solid rgb(255 255 255 / 0.1);
-}
-
-.bh-bar h2 {
-  font-family: var(--face-pixel);
-  font-size: 0.85rem;
-  color: var(--neon-a);
-}
-
-.bh-stats {
-  font-size: 0.875rem;
-  font-variant-numeric: tabular-nums;
-  margin-right: auto;
-}
-
-.bh-weapons {
-  display: flex;
-  gap: 0.35rem;
-}
-
-.bh-weapons button,
-.bh-close {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  min-height: 2.5rem;
-  padding: 0.4rem 0.8rem;
-  border-radius: 10px;
-  color: var(--game-text);
-  background: rgb(255 255 255 / 0.08);
-  font-size: 0.85rem;
-  font-weight: 600;
-  transition: background-color 0.2s ease;
-}
-
-.bh-weapons button[aria-pressed="true"] {
-  background: var(--neon-a);
-  color: var(--game-bg);
-}
-
-.bh-weapons kbd {
-  font-family: var(--face-pixel);
-  font-size: 0.55rem;
-  opacity: 0.7;
-}
-
-.bh-help {
-  padding: 0.5rem var(--gutter);
-  font-size: var(--fs-meta);
-  color: color-mix(in srgb, var(--game-text) 70%, transparent);
-}
-
-.bh-canvas {
-  width: 100%;
-  height: 100%;
-  cursor: crosshair;
-  touch-action: none;
-}
-
-.bh-canvas[data-weapon="katana"] {
-  cursor: grab;
-}
-
-.bh-over {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: 1rem;
-  background: rgb(5 11 22 / 0.72);
-  font-size: 1.1rem;
-  text-align: center;
-  padding: var(--gutter);
-}
-
 /* ---- Manga mode --------------------------------------------------- */
 
 .manga-backdrop {
@@ -1569,62 +1348,6 @@ html.manga .btn-primary {
   background: var(--manga-line);
   color: var(--manga-paper);
   box-shadow: 3px 3px 0 var(--accent);
-}
-
-/* ---- Gaming mode -------------------------------------------------- */
-
-html.gaming {
-  --background: var(--neon-bg);
-  --foreground: var(--neon-text);
-  --muted-foreground: #9fb3d4;
-  --card: #0b1730;
-  --border: rgb(92 225 255 / 0.22);
-  --accent: var(--neon-a);
-  --accent-foreground: var(--neon-bg);
-  --ring: var(--neon-b);
-  --signal-soft: rgb(92 225 255 / 0.12);
-  --cyan: var(--neon-c);
-  --glass-bg: var(--neon-panel);
-  --glass-shadow: 0 0 0 1px rgb(92 225 255 / 0.35), 0 0 30px -10px rgb(92 225 255 / 0.6);
-  --grad-brand: linear-gradient(100deg, var(--neon-a), var(--neon-b));
-  --btn-bg: var(--neon-a);
-  --btn-fg: var(--neon-bg);
-  --btn-bg-hover: var(--neon-b);
-  --btn-fg-hover: var(--neon-bg);
-  --sky-1: rgb(255 77 216 / 0.14);
-  --map-land: #10284f;
-  --map-edge: var(--neon-a);
-  --map-ci: var(--neon-b);
-  --map-dot: var(--neon-c);
-  --map-ring: var(--neon-b);
-  --map-light: var(--neon-a);
-  color-scheme: dark;
-}
-
-html.gaming body {
-  background:
-    linear-gradient(rgb(92 225 255 / 0.05) 1px, transparent 1px) 0 0 / 40px 40px,
-    linear-gradient(90deg, rgb(92 225 255 / 0.05) 1px, transparent 1px) 0 0 / 40px 40px,
-    radial-gradient(1000px 600px at 80% -10%, var(--sky-1), transparent 70%),
-    var(--neon-bg);
-}
-
-html.gaming .h-section,
-html.gaming .tl-sub {
-  text-shadow: 0 0 18px rgb(92 225 255 / 0.45);
-}
-
-html.gaming .hero-chips li,
-html.gaming .cf-tech li,
-html.gaming .about-tags li,
-html.gaming .cf-status {
-  font-family: var(--face-pixel);
-  font-size: 0.55rem;
-  line-height: 1.6;
-}
-
-html.gaming .dock-wrap {
-  bottom: max(12px, var(--safe-bottom));
 }
 
 /* ---- Section pills, live dot ------------------------------------- */
@@ -1810,9 +1533,9 @@ html.motion .live-dot::after {
 /* ---- Objectif ----------------------------------------------------- */
 
 .obj-card {
-  max-width: 52rem;
+  max-width: 64rem;
   margin-inline: auto;
-  padding: clamp(1.6rem, 4vw, 3rem);
+  padding: clamp(1.75rem, 5vw, 4rem);
   display: grid;
   justify-items: center;
   gap: 1.1rem;
@@ -1828,8 +1551,20 @@ html.motion .live-dot::after {
   justify-self: center;
 }
 
-.obj-lead {
-  max-width: 40rem;
+.obj-statement {
+  max-width: 24ch;
+  font-size: clamp(1.75rem, 4.2vw, 3.4rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+/* Words go from faint to full ink as the card scrolls through (--p from ScrollVars). */
+html.motion .obj-statement span {
+  opacity: clamp(0.18, calc(var(--p, 1) * var(--n) * 1.2 - var(--i)), 1);
+  transition: opacity 0.15s linear;
 }
 
 .obj-points {
@@ -1990,11 +1725,9 @@ html.motion .live-dot::after {
   .dock-link,
   .dock-tip,
   .icon-btn,
-  .hud-bar span,
   .africa-fallback {
     transition: none;
   }
-  .toast,
   .hero-scroll,
   .live-dot::after,
   .hero-float li {

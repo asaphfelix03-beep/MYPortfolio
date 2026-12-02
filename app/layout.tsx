@@ -1,12 +1,11 @@
 import type { Metadata, Viewport } from 'next'
 import { Analytics } from '@vercel/analytics/next'
-import { Bangers, Bricolage_Grotesque, Geist_Mono, Press_Start_2P, Source_Serif_4 } from 'next/font/google'
+import { Bangers, Bricolage_Grotesque, Geist_Mono, Source_Serif_4 } from 'next/font/google'
 import { site } from '@/lib/site'
 import { INTRO_FLAG, MOTION_FAILSAFE_MS } from '@/lib/motion'
 import { SmoothScroll } from '@/components/motion/smooth-scroll'
 import { Loader } from '@/components/motion/loader'
 import { ModesProvider } from '@/components/glass/modes'
-import { GamingHud } from '@/components/glass/gaming-hud'
 import { MangaBackdrop } from '@/components/glass/manga-backdrop'
 import './globals.css'
 import './glass.css'
@@ -28,16 +27,8 @@ const serif = Source_Serif_4({
   display: 'swap',
 })
 
-// Mode faces: pixel type for Gaming, a comic display face for Manga. Not
-// preloaded, since most visits never switch mode.
-const pixel = Press_Start_2P({
-  subsets: ['latin'],
-  weight: '400',
-  variable: '--font-pixel',
-  display: 'swap',
-  preload: false,
-})
-
+// Manga mode's comic display face. Not preloaded, since most visits never
+// switch mode.
 const manga = Bangers({
   subsets: ['latin'],
   weight: '400',
@@ -54,7 +45,7 @@ const mono = Geist_Mono({
 
 const title = `${site.name} | Cybersécurité & intelligence artificielle`
 const description =
-  "Portfolio d'Ojewumi Asaph Felix, étudiant en Licence 3 Cybersécurité et Intelligence Artificielle à l'ESATIC (Abidjan). Détection de fraude sur graphe, analyses de données publiques ivoiriennes, applications web et mobiles. Disponible pour un stage dès fin février 2027."
+  "Portfolio d'Ojewumi Asaph Felix, étudiant en Licence 3 Cybersécurité et Intelligence Artificielle à l'ESATIC (Abidjan). Détection de fraude sur graphe, analyses de données publiques ivoiriennes, applications web et mobiles. Disponible pour un stage."
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -120,7 +111,7 @@ export const viewport: Viewport = {
 }
 
 // Runs before first paint so a stored or system dark theme never flashes light.
-const themeScript = `try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark');var m=localStorage.getItem('mode');if(m==='manga'||m==='gaming')document.documentElement.classList.add(m)}catch(e){}`
+const themeScript = `try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark');var m=localStorage.getItem('mode');if(m==='manga')document.documentElement.classList.add(m)}catch(e){}`
 
 // Also before first paint: html.motion lets the CSS hold the hero in its
 // entrance pose and html.intro shows the curtain. Without JavaScript or with
@@ -137,7 +128,7 @@ export default function RootLayout({
     // data-scroll-behavior tells Next to suspend the CSS smooth scroll
     // during route changes; without it, arriving on /#section from a
     // project page overshot the section by several hundred pixels.
-    <html lang="fr" className={`${sans.variable} ${serif.variable} ${mono.variable} ${pixel.variable} ${manga.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang="fr" className={`${sans.variable} ${serif.variable} ${mono.variable} ${manga.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript + ';' + motionScript }} />
       </head>
@@ -149,7 +140,6 @@ export default function RootLayout({
           </a>
           <MangaBackdrop />
           {children}
-          <GamingHud />
           <SmoothScroll />
         </ModesProvider>
         {process.env.NODE_ENV === 'production' && <Analytics />}

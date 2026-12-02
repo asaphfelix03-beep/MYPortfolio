@@ -1,4 +1,4 @@
-/* Hallmark · theme: custom "verre bleu clair" · genre: playful-technical · posture: frosted glass panes over a pale sky, one blue-to-cyan signal · hero: 5/7 split, intro card left, 3D Africa map right that zooms on Côte d'Ivoire on scroll · nav: glass pill + bottom glass dock · footer: glass bar over a giant wordmark · surface: sky #EEF4FC, ink #0B1B33, blue #1F5FD6, cyan #0891B2 · modes: manga (ink + halftone), gaming (neon arcade, XP, Bug Hunter) */
+/* Hallmark · theme: custom "verre bleu clair" · genre: playful-technical · posture: frosted glass panes over a pale sky, one blue-to-cyan signal · hero: 5/7 split, intro card left, 3D Africa map right that zooms on Côte d'Ivoire on scroll · nav: glass pill + bottom glass dock · footer: glass bar over a giant wordmark · surface: sky #EEF4FC, ink #0B1B33, blue #1F5FD6, cyan #0891B2 · modes: manga (ink + halftone) */
 /* Hallmark · critique: the gradient is spent on the last word of the hero, the map and the wordmark only; glass panes stay quiet, every figure comes from lib/*.ts; waive 2a: blue-to-cyan, not purple-to-blue. */
 @import 'tailwindcss';
 @import 'tw-animate-css';

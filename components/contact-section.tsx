@@ -19,7 +19,7 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const MESSAGE_MIN = 10;
 const MESSAGE_MAX = 2000;
 const PROJECT_TYPES = ["Stage", "Projet cybersécurité", "Analyse de données", "Application web ou mobile", "Autre"];
-const DELAYS = ["Dès fin février 2027", "Dans l'année", "À définir"];
+const DELAYS = ["Dès que possible", "Dans l'année", "À définir"];
 
 function validate(f: Fields): Errors {
   const errors: Errors = {};

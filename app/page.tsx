@@ -9,6 +9,7 @@ import { Contact } from "@/components/glass/contact";
 import { BackToTop } from "@/components/glass/back-to-top";
 import { GlassFooter } from "@/components/glass/footer";
 import { Dock } from "@/components/glass/dock";
+import { ScrollVars } from "@/components/glass/scroll-vars";
 import { getCvInfo } from "@/lib/cv-file";
 import { site } from "@/lib/site";
 import { projects } from "@/lib/projects";
@@ -70,12 +71,13 @@ export default function Home() {
         <ProjectsCoverflow />
         <Timeline />
         <Objective />
-        <Contact />
+        <Contact cv={cv} />
       </main>
 
       <GlassFooter />
       <Dock />
       <BackToTop />
+      <ScrollVars />
     </>
   );
 }
