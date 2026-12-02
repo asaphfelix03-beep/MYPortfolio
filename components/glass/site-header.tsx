@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { BookOpen, Download } from "lucide-react";
+import { Download } from "lucide-react";
 import { ThemeToggle } from "@/components/motion/theme-toggle";
 import { site, type CvInfo } from "@/lib/site";
 import { useModes, type Mode } from "./modes";
@@ -39,8 +39,10 @@ export function SiteHeader({ cv }: { cv: CvInfo }) {
             aria-pressed={mode === "manga"}
             onClick={() => toggle("manga")}
           >
-            <BookOpen size={16} aria-hidden />
-            <span className="mode-label">Manga</span>
+            <span className="mode-kan" lang="ja" aria-hidden>
+              漫
+            </span>
+            <span className="sr-only">Mode manga</span>
           </button>
           <a href={cv.href} download={cv.downloadName} className="pill-cv">
             <Download size={15} aria-hidden />

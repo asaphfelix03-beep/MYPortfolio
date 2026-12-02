@@ -206,13 +206,19 @@ export function ProjectsCoverflow() {
           </div>
         </article>
 
-        <p className="cf-more-gh">
-          <a href={site.links.github} target="_blank" rel="noopener noreferrer" className="btn btn-outline">
-            <GithubIcon size={17} />
-            Voir plus sur GitHub
-            <span className="sr-only"> (nouvel onglet)</span>
-          </a>
-        </p>
+        <div className="cf-outro">
+          <p>D&apos;autres travaux sont sur mon GitHub. Pour en discuter, écrivez-moi.</p>
+          <p className="cf-more-gh">
+            <a href={site.links.github} target="_blank" rel="noopener noreferrer" className="btn btn-outline">
+              <GithubIcon size={17} />
+              Voir plus sur GitHub
+              <span className="sr-only"> (nouvel onglet)</span>
+            </a>
+            <a href="#contact" className="btn btn-primary">
+              Me contacter
+            </a>
+          </p>
+        </div>
 
         <nav aria-label="Toutes les réalisations" className="cf-index">
           <ol>

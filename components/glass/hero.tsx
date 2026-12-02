@@ -116,7 +116,12 @@ export function Hero() {
               コートジボワール
             </span>
             <strong>{site.country}</strong>
-            <span>{site.city}, 5,36° N 4,03° O</span>
+            <span className="hero-arrival-geo">{site.city}, 5,36° N 4,03° O</span>
+          </span>
+          <span className="arr-steps">
+            <i style={{ "--s": 0 } as React.CSSProperties} />
+            <i style={{ "--s": 1 } as React.CSSProperties} />
+            <i style={{ "--s": 2 } as React.CSSProperties} />
           </span>
         </div>
 

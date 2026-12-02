@@ -58,6 +58,7 @@ body {
 
 body {
   background:
+    radial-gradient(var(--manga-dot) 1.1px, transparent 1.4px) 0 0 / 22px 22px,
     radial-gradient(1200px 700px at 85% -10%, var(--sky-1), transparent 70%),
     radial-gradient(900px 600px at -10% 40%, var(--sky-1), transparent 70%),
     var(--background);
@@ -2435,6 +2436,159 @@ html.motion .tl::after {
 
 .dock-link {
   border-radius: var(--radius-l);
+}
+
+/* ---- Neo-brutalist pass: ink outlines, hard shadows ---------------- */
+
+.h-section {
+  text-shadow: 3px 3px 0 color-mix(in srgb, var(--accent) 32%, transparent);
+}
+
+/* Header: round ink kanji button for the manga mode, round blue CV button. */
+.mode-btn {
+  justify-content: center;
+  width: 2.5rem;
+  padding: 0;
+  background: var(--card-line);
+  color: var(--glass-bg);
+  box-shadow: 2px 2px 0 var(--accent);
+}
+
+.mode-btn:hover {
+  background: var(--card-line);
+  transform: translate(-1px, -1px);
+}
+
+.mode-btn[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-foreground);
+  box-shadow: 2px 2px 0 var(--card-line);
+}
+
+.mode-kan {
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.pill-cv {
+  background: var(--accent);
+  color: var(--accent-foreground);
+  box-shadow: 0 0 0 2px var(--card-line);
+}
+
+.pill-cv:hover {
+  background: var(--card-line);
+  color: var(--glass-bg);
+}
+
+/* Dock: grey tray, active tile solid accent with a dot under it. */
+.dock {
+  background: color-mix(in srgb, var(--glass-bg) 88%, var(--card-line));
+}
+
+.dock-link {
+  color: var(--foreground);
+}
+
+.dock-link[aria-current="true"] {
+  box-shadow: 0 0 0 2px var(--card-line);
+}
+
+.dock-link[aria-current="true"]::after {
+  content: "";
+  position: absolute;
+  bottom: -0.3rem;
+  left: 50%;
+  width: 0.3rem;
+  height: 0.3rem;
+  margin-left: -0.15rem;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+/* Coverflow: dots in an inked pill, active one a long blue bar. */
+.cf-dots {
+  width: fit-content;
+  margin-inline: auto;
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+  background: var(--glass-bg);
+  box-shadow: var(--glass-shadow);
+}
+
+.cf-dot {
+  width: 1.9rem;
+}
+
+.cf-dot::before {
+  background: color-mix(in srgb, var(--foreground) 25%, transparent);
+}
+
+.cf-dot[aria-selected="true"]::before {
+  background: var(--accent);
+  transform: scaleX(2.6);
+}
+
+.cf-outro {
+  display: grid;
+  justify-items: center;
+  gap: 0.25rem;
+  margin-top: 2rem;
+  text-align: center;
+  color: var(--muted-foreground);
+}
+
+.cf-outro .cf-more-gh {
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.cf-outro .btn {
+  box-shadow: 0 0 0 2px var(--card-line), 3px 3px 0 2px var(--card-line);
+}
+
+/* Map card: mono coordinates, three steps filled by the hero scroll. */
+.hero-arrival-geo {
+  font-family: var(--font-mono), ui-monospace, monospace;
+}
+
+.arr-steps {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.3rem;
+}
+
+.arr-steps i {
+  height: 0.3rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--foreground) 14%, transparent);
+  overflow: hidden;
+}
+
+.arr-steps i::before {
+  content: "";
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: left;
+  transform: scaleX(clamp(0, calc((var(--p, 0) - var(--s) * 0.2) * 5), 1));
+}
+
+@media (min-width: 1100px) {
+  .hero-continent span {
+    font-size: 2.4rem;
+    color: var(--foreground);
+    text-shadow: 3px 3px 0 color-mix(in srgb, var(--accent) 45%, transparent);
+  }
+}
+
+/* Back to top: inked round button. */
+.to-top {
+  background: var(--glass-bg);
+  box-shadow: var(--glass-shadow);
 }
 
 /* ---- Reduced motion for the parity additions ---------------------- */

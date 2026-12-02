@@ -93,8 +93,10 @@
   /* Depth from a crisp hairline, not a soft grey cloud. */
   --shadow-soft: 0 1px 0 rgb(15 30 51 / 0.06);
   --shadow-lift: 0 1px 0 rgb(15 30 51 / 0.06), 0 14px 30px -20px rgb(15 30 51 / 0.45);
-  --glass-bg: rgb(255 255 255 / 0.58);
-  --glass-shadow: 0 0 0 1px rgb(255 255 255 / 0.75), 0 12px 32px -14px rgb(31 95 214 / 0.28);
+  /* Neo-brutalist card: opaque paper, ink ring, hard offset shadow (box-shadow, so no layout shift). */
+  --card-line: #0b1b33;
+  --glass-bg: #ffffff;
+  --glass-shadow: 0 0 0 2px var(--card-line), 5px 5px 0 2px var(--card-line);
   --btn-bg: var(--accent);
   --btn-fg: #ffffff;
   --btn-bg-hover: #16449e;
@@ -150,8 +152,9 @@
 
   --shadow-soft: 0 0 0 1px rgb(233 237 243 / 0.05);
   --shadow-lift: 0 0 0 1px rgb(233 237 243 / 0.1), 0 18px 40px -22px rgb(0 0 0 / 0.8);
-  --glass-bg: rgb(15 28 51 / 0.55);
-  --glass-shadow: 0 0 0 1px rgb(150 190 255 / 0.12), 0 18px 44px -18px rgb(0 0 0 / 0.7);
+  --card-line: rgb(214 228 250 / 0.82);
+  --glass-bg: #10203a;
+  --glass-shadow: 0 0 0 2px var(--card-line), 5px 5px 0 2px var(--card-line);
   --btn-bg-hover: #9cc2ff;
   --btn-fg-hover: #06101f;
   /* Light letters over yellow fail contrast; a cobalt stroke keeps them at 8:1. */
@@ -465,10 +468,8 @@
     cursor: not-allowed;
   }
 
-  /* Frosted surface for the pill nav and floating chips. */
+  /* Opaque inked surface for the pill nav, cards and floating chips. */
   .glass {
-    -webkit-backdrop-filter: blur(24px) saturate(180%);
-    backdrop-filter: blur(24px) saturate(180%);
     background: var(--glass-bg);
     box-shadow: var(--glass-shadow);
   }
