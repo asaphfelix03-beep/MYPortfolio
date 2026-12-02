@@ -1867,7 +1867,8 @@ html.motion .tm-track {
 .about-badge {
   position: absolute;
   left: 50%;
-  bottom: -1.1rem;
+  /* inside the frame: the photo clips its overflow */
+  bottom: 1rem;
   transform: translateX(-50%);
   display: flex;
   align-items: center;
@@ -2589,6 +2590,197 @@ html.motion .tl::after {
 .to-top {
   background: var(--glass-bg);
   box-shadow: var(--glass-shadow);
+}
+
+/* ---- Pass 5: alignment and polish --------------------------------- */
+
+/* Floating logos: four, kept clear of the card, the labels, the header
+   and the dock; they leave fast on scroll instead of ghosting. */
+@media (min-width: 1024px) {
+  .hero-float li {
+    opacity: calc(1 - var(--p, 0) * 4);
+    translate: 0 calc(var(--p, 0) * -48px);
+  }
+  .hero-float li:nth-child(1) {
+    inset: 22% auto auto 32%;
+  }
+  .hero-float li:nth-child(2) {
+    inset: 46% 5% auto auto;
+  }
+  .hero-float li:nth-child(3) {
+    inset: auto 16% 26% auto;
+  }
+  .hero-float li:nth-child(4) {
+    inset: auto auto 24% 30%;
+  }
+}
+
+/* The canvas edge fades into the page instead of showing a seam. */
+.hero-map {
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 34%);
+  mask-image: linear-gradient(to bottom, transparent, #000 34%);
+}
+@media (min-width: 1024px) {
+  .hero-map {
+    /* starts right of the intro card so West Africa is never hidden under it */
+    inset: 0 0 0 46%;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 16%);
+    mask-image: linear-gradient(to right, transparent, #000 16%);
+  }
+}
+
+/* Continent label hands over to the country label on arrival. */
+.hero-continent {
+  transition: opacity 0.4s ease;
+}
+
+.hero-track[data-arrived] .hero-continent {
+  opacity: 0;
+}
+
+.hero-place {
+  position: absolute;
+  top: 6.25rem;
+  left: var(--gutter);
+  right: var(--gutter);
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: opacity 0.5s ease, transform 0.6s var(--ease-out);
+}
+
+.hero-place span {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  color: var(--accent);
+}
+
+.hero-place strong {
+  font-size: clamp(2.4rem, 6.5vw, 5rem);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--foreground);
+  text-shadow: 4px 4px 0 var(--accent);
+  white-space: nowrap;
+}
+
+@media (min-width: 1024px) {
+  .hero-place {
+    left: 40%;
+  }
+}
+
+.hero-track[data-arrived] .hero-place {
+  opacity: 1;
+  transform: none;
+}
+
+/* Arrival card: bottom left, aligned on the content edge, above the dock;
+   progress bars on top, then city, kana and coordinates. */
+.hero-arrival {
+  right: auto;
+  left: max(var(--gutter), calc((100% - var(--content-max)) / 2 + var(--gutter)));
+  bottom: calc(var(--tabbar-space) + 0.75rem);
+  width: max-content;
+  max-width: calc(100% - 2 * var(--gutter));
+  grid-template-columns: auto auto;
+  row-gap: 0.6rem;
+}
+
+.hero-arrival .arr-steps {
+  grid-column: 1 / -1;
+}
+
+.hero-arrival .hero-arrival-jp {
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  color: var(--accent);
+}
+
+.hero-arrival-geo {
+  white-space: nowrap;
+}
+
+/* Scroll hint never sits under the dock. */
+.hero-scroll {
+  bottom: calc(var(--tabbar-space) + 0.5rem);
+}
+
+html.motion .hero-track[data-arrived] .hero-scroll {
+  opacity: 0;
+}
+
+@media (max-width: 479px) {
+  .hero-hello-jp {
+    display: none;
+  }
+}
+
+/* On phones the intro card reaches the dock: the hint would sit on top of it. */
+@media (max-width: 767px) {
+  .hero-scroll,
+  html.motion .hero-scroll {
+    display: none;
+  }
+}
+
+.hero-hello-jp {
+  white-space: nowrap;
+}
+
+/* Profile stats: the number leads, the label follows. */
+.about-fact {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 0.3rem;
+}
+
+.about-fact dd {
+  font-size: clamp(2rem, 3.2vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.about-fact dt {
+  font-size: var(--fs-meta);
+  color: var(--muted-foreground);
+}
+
+.about-clock {
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+}
+
+@media (max-width: 479px) {
+  .about-badge {
+    max-width: calc(100% - 1.5rem);
+    white-space: normal;
+  }
+}
+
+/* Coverflow controls: previous, dots, next on one centred row. */
+.cf-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.cf-controls .cf-dots {
+  margin: 0;
+}
+
+/* Back to top only where it cannot crowd the dock. */
+@media (max-width: 767px) {
+  .to-top {
+    display: none;
+  }
 }
 
 /* ---- Reduced motion for the parity additions ---------------------- */

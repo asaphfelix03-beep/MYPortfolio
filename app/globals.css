@@ -81,7 +81,7 @@
   --fs-meta: 0.8125rem;
   --gutter: clamp(16px, 4vw, 56px);
   --section-y: clamp(44px, 6vw, 104px);
-  --content-max: 1440px;
+  --content-max: 1240px;
   --tabbar-h: 64px;
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --tabbar-space: calc(var(--tabbar-h) + max(12px, var(--safe-bottom)) + 12px);

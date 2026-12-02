@@ -11,7 +11,7 @@ import { AfricaMap } from "./africa-map";
 const chips = ["Python", "Neo4j", "Wazuh", "Docker", "scikit-learn", "Next.js"];
 
 /** Floating logos around the map: tools used in the projects, in one ink colour. */
-const floats = ["Python", "Docker", "pandas", "Jupyter", "PostgreSQL", "React"]
+const floats = ["Python", "Docker", "PostgreSQL", "pandas"]
   .map((t) => brandIcons.find((b) => b.title === t))
   .filter((b) => b !== undefined);
 
@@ -110,24 +110,29 @@ export function Hero() {
         </div>
 
         <div className="glass hero-arrival" aria-hidden>
-          <MapPin size={18} />
-          <span>
-            <span className="hero-arrival-jp" lang="ja">
-              コートジボワール
-            </span>
-            <strong>{site.country}</strong>
-            <span className="hero-arrival-geo">{site.city}, 5,36° N 4,03° O</span>
-          </span>
           <span className="arr-steps">
             <i style={{ "--s": 0 } as React.CSSProperties} />
             <i style={{ "--s": 1 } as React.CSSProperties} />
             <i style={{ "--s": 2 } as React.CSSProperties} />
+          </span>
+          <MapPin size={18} />
+          <span>
+            <strong>{site.city}</strong>
+            <span className="hero-arrival-jp" lang="ja">
+              アビジャン
+            </span>
+            <span className="hero-arrival-geo">5,36° N 4,03° O</span>
           </span>
         </div>
 
         <p className="hero-continent" aria-hidden>
           <span lang="ja">アフリカ</span>
           Afrique de l&apos;Ouest
+        </p>
+
+        <p className="hero-place" aria-hidden>
+          <span lang="ja">コートジボワール</span>
+          <strong>{site.country}</strong>
         </p>
 
         <p className="hero-scroll" aria-hidden>

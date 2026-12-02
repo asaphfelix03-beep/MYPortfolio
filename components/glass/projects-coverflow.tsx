@@ -56,14 +56,6 @@ export function ProjectsCoverflow() {
               Chaque projet expose sa méthode et ses résultats.
             </p>
           </div>
-          <div className="cf-nav">
-            <button type="button" className="icon-btn glass" onClick={() => go(active - 1)} aria-label="Projet précédent">
-              <ChevronLeft size={20} aria-hidden />
-            </button>
-            <button type="button" className="icon-btn glass" onClick={() => go(active + 1)} aria-label="Projet suivant">
-              <ChevronRight size={20} aria-hidden />
-            </button>
-          </div>
         </div>
 
         <div
@@ -130,18 +122,26 @@ export function ProjectsCoverflow() {
           </ul>
         </div>
 
-        <div className="cf-dots" role="tablist" aria-label="Choisir un projet">
-          {projects.map((proj, i) => (
-            <button
-              key={proj.slug}
-              type="button"
-              role="tab"
-              aria-selected={i === active}
-              aria-label={proj.title}
-              className="cf-dot"
-              onClick={() => go(i)}
-            />
-          ))}
+        <div className="cf-controls">
+          <button type="button" className="icon-btn glass" onClick={() => go(active - 1)} aria-label="Projet précédent">
+            <ChevronLeft size={20} aria-hidden />
+          </button>
+          <div className="cf-dots" role="tablist" aria-label="Choisir un projet">
+            {projects.map((proj, i) => (
+              <button
+                key={proj.slug}
+                type="button"
+                role="tab"
+                aria-selected={i === active}
+                aria-label={proj.title}
+                className="cf-dot"
+                onClick={() => go(i)}
+              />
+            ))}
+          </div>
+          <button type="button" className="icon-btn glass" onClick={() => go(active + 1)} aria-label="Projet suivant">
+            <ChevronRight size={20} aria-hidden />
+          </button>
         </div>
 
         <article className="glass cf-detail" aria-live="polite">

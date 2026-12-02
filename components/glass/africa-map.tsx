@@ -193,9 +193,11 @@ export function AfricaMap({ progress }: { progress: React.RefObject<number> }) {
         pointer.y += (pointer.ty - pointer.y) * 0.05;
 
         // Narrow screens need the camera further back to fit the continent.
-        const far = camera.aspect < 0.9 ? 170 : 128;
+        const narrow = camera.aspect < 0.75;
+        const far = narrow ? 170 : 144;
         const tx = mix(0, ci[0], k);
-        const ty = mix(-1, ci[1], k);
+        // On phones the arrival card sits low: aim a little below the country to lift it clear.
+        const ty = mix(-1, ci[1] - (narrow ? 2.5 : 0), k);
         camera.position.set(
           mix(0, ci[0], k) + pointer.x * mix(5, 1.5, k),
           mix(-40, ci[1] - 12, k) - pointer.y * mix(4, 1.2, k),

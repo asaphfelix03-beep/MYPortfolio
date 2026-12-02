@@ -7,7 +7,14 @@ import { ArrowUp } from "lucide-react";
 export function BackToTop() {
   const [shown, setShown] = useState(false);
   useEffect(() => {
-    const onScroll = () => setShown(window.scrollY > window.innerHeight);
+    // Hidden over the hero (its arrival card sits there) and over the footer (it has its own link up).
+    const hero = document.getElementById("ouverture");
+    const foot = document.querySelector("footer");
+    const onScroll = () => {
+      const past = hero ? hero.getBoundingClientRect().bottom < 0 : window.scrollY > window.innerHeight;
+      const atFoot = foot ? foot.getBoundingClientRect().top < window.innerHeight : false;
+      setShown(past && !atFoot);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
