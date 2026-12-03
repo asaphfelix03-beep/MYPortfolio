@@ -20,6 +20,15 @@
   --whatsapp: #128c4a;
   --heart: #dc2626;
 
+  /* Three same-hue tones for icon tiles and chip dots: blue, violet, teal. */
+  --tone-0: #1f5fd6;
+  --tone-0-grad: linear-gradient(140deg, #3b7bea, #1a4fb8);
+  --tone-1: #7c3aed;
+  --tone-1-grad: linear-gradient(140deg, #8f5cf2, #6328d1);
+  --tone-2: #0d9488;
+  --tone-2-grad: linear-gradient(140deg, #18ab9e, #0b7a70);
+  --tone-ink: #ffffff;
+
   --manga-ink: rgb(11 27 51 / 0.07);
   --manga-paper: #fbfbf7;
   --manga-line: #0b1b33;
@@ -41,6 +50,13 @@
   --online-green: #4ade80;
   --whatsapp: #1fa855;
   --heart: #f87171;
+
+  --tone-0: #6aa5ff;
+  --tone-0-grad: linear-gradient(140deg, #4d8ff5, #2a63cc);
+  --tone-1: #a78bfa;
+  --tone-1-grad: linear-gradient(140deg, #8b6cf0, #6236d6);
+  --tone-2: #5eead4;
+  --tone-2-grad: linear-gradient(140deg, #1fb5a5, #0e8076);
 
   /* The light-mode blue reads at ~3:1 on navy; lift it for text. */
   --grad-brand: linear-gradient(100deg, #6aa5ff, #5eead4);
@@ -464,93 +480,6 @@ html.motion .hero-scroll {
   50% {
     transform: translate(-50%, 6px);
   }
-}
-
-/* ---- Profil ------------------------------------------------------- */
-
-.about-grid {
-  display: grid;
-  gap: clamp(1.5rem, 4vw, 3.5rem);
-}
-
-@media (min-width: 900px) {
-  .about-grid {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    align-items: start;
-  }
-}
-
-.about-photo {
-  position: relative;
-  aspect-ratio: 4 / 5;
-  overflow: hidden;
-  border-radius: 28px;
-  padding: 0;
-}
-
-.about-body {
-  display: grid;
-  gap: 1.5rem;
-  min-width: 0;
-}
-
-.about-lead {
-  max-width: 40rem;
-}
-
-.about-facts {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
-  gap: 0.75rem;
-}
-
-.about-fact {
-  padding: 1rem 1.15rem;
-  display: grid;
-  gap: 0.25rem;
-}
-
-.about-fact dt {
-  font-size: var(--fs-meta);
-  color: var(--muted-foreground);
-}
-
-.about-fact dd {
-  font-weight: 700;
-  font-size: 1.05rem;
-}
-
-.about-meta {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
-  gap: 1rem 2rem;
-  font-size: 0.95rem;
-}
-
-.about-meta ul {
-  display: grid;
-  gap: 0.3rem;
-  color: var(--muted-foreground);
-}
-
-.about-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-}
-
-.about-tags li {
-  padding: 0.3rem 0.75rem;
-  border-radius: 999px;
-  background: var(--glass-bg);
-  box-shadow: var(--glass-shadow);
-  font-size: 0.875rem;
-}
-
-.about-clock {
-  font-size: var(--fs-meta);
-  color: var(--muted-foreground);
-  font-variant-numeric: tabular-nums;
 }
 
 /* ---- Domaines ----------------------------------------------------- */
@@ -1477,37 +1406,6 @@ html.motion .live-dot::after {
   }
 }
 
-/* ---- Profil bento ------------------------------------------------- */
-
-.about-bento {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
-  gap: 0.75rem;
-}
-
-.about-where,
-.about-box {
-  padding: 1.1rem 1.2rem;
-  display: grid;
-  gap: 0.7rem;
-  align-content: start;
-}
-
-.about-where {
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: start;
-}
-
-.about-where > span:last-child {
-  display: grid;
-  gap: 0.2rem;
-}
-
-.about-where span span:not(.about-clock):not(.live-dot) {
-  color: var(--muted-foreground);
-}
-
-.about-pin,
 .obj-icon {
   display: grid;
   place-items: center;
@@ -1516,19 +1414,6 @@ html.motion .live-dot::after {
   border-radius: var(--radius-m);
   background: var(--grad-brand);
   color: var(--on-accent);
-}
-
-.about-box h3 {
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: var(--foreground);
-}
-
-.about-clock {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  margin-top: 0.25rem;
 }
 
 /* ---- Objectif ----------------------------------------------------- */
@@ -1856,81 +1741,6 @@ html.motion .tm-track {
     font-weight: 700;
     color: color-mix(in srgb, var(--accent) 55%, transparent);
   }
-}
-
-/* ---- About: badge + focus cards ----------------------------------- */
-
-.about-photo {
-  position: relative;
-}
-
-.about-badge {
-  position: absolute;
-  left: 50%;
-  /* inside the frame: the photo clips its overflow */
-  bottom: 1rem;
-  transform: translateX(-50%);
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  padding: 0.5rem 0.9rem;
-  background: var(--glass-bg);
-  box-shadow: var(--glass-shadow);
-  font-size: var(--fs-meta);
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.about-badge small {
-  display: block;
-  font-weight: 500;
-  color: var(--muted-foreground);
-}
-
-.about-badge-jp {
-  display: grid;
-  place-items: center;
-  width: 2.1rem;
-  height: 2.1rem;
-  border-radius: 10px;
-  background: var(--grad-brand);
-  color: var(--on-accent);
-  font-weight: 700;
-}
-
-.about-focus {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
-  gap: 0.85rem;
-  margin-top: 1.25rem;
-}
-
-.about-focus-card {
-  display: grid;
-  gap: 0.45rem;
-  padding: 1.1rem;
-  background: var(--glass-bg);
-  box-shadow: var(--glass-shadow);
-}
-
-.about-focus-card h3 {
-  font-size: 1.02rem;
-  font-weight: 700;
-}
-
-.about-focus-card p {
-  font-size: 0.92rem;
-  color: var(--muted-foreground);
-}
-
-.about-focus-icon {
-  display: grid;
-  place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: var(--radius-l);
-  background: color-mix(in srgb, var(--accent) 14%, transparent);
-  color: var(--accent);
 }
 
 /* ---- Projects: browser bar, meta, features ------------------------ */
@@ -2393,12 +2203,12 @@ html.motion .tl::after {
   justify-self: start;
 }
 
-/* ---- Footer: outline wordmark, kanji, back to top ----------------- */
+/* ---- Footer: solid wordmark with a blue offset, kanji, back to top - */
 
-.g-wordmark-outline {
+.g-wordmark-solid {
   background: none;
-  color: transparent;
-  -webkit-text-stroke: 1.5px color-mix(in srgb, var(--accent) 55%, transparent);
+  color: var(--foreground);
+  text-shadow: 0.045em 0.045em 0 var(--accent);
   opacity: 1;
 }
 
@@ -2732,36 +2542,6 @@ html.motion .hero-track[data-arrived] .hero-scroll {
   white-space: nowrap;
 }
 
-/* Profile stats: the number leads, the label follows. */
-.about-fact {
-  display: flex;
-  flex-direction: column-reverse;
-  justify-content: flex-end;
-  gap: 0.3rem;
-}
-
-.about-fact dd {
-  font-size: clamp(2rem, 3.2vw, 2.6rem);
-  font-weight: 800;
-  line-height: 1;
-}
-
-.about-fact dt {
-  font-size: var(--fs-meta);
-  color: var(--muted-foreground);
-}
-
-.about-clock {
-  font-family: var(--font-mono);
-  font-size: var(--fs-meta);
-}
-
-@media (max-width: 479px) {
-  .about-badge {
-    max-width: calc(100% - 1.5rem);
-    white-space: normal;
-  }
-}
 
 /* Coverflow controls: previous, dots, next on one centred row. */
 .cf-controls {
@@ -2808,4 +2588,423 @@ html.motion .hero-track[data-arrived] .hero-scroll {
   html.motion .tl::after {
     transform: scaleY(1);
   }
+}
+
+/* ---- Profil: head, bento rows, counters, focus -------------------- */
+
+.about-head {
+  position: relative;
+  padding-right: 4rem;
+}
+
+.about-head-jp {
+  position: absolute;
+  top: 0;
+  right: 0;
+  writing-mode: vertical-rl;
+  white-space: nowrap;
+  font-family: var(--face-manga);
+  font-size: clamp(1.4rem, 2.6vw, 2.2rem);
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  color: var(--accent);
+  opacity: 0.35;
+}
+
+.about-row {
+  display: grid;
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+@media (min-width: 900px) {
+  .about-row-1 {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+  .about-row-2 {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+}
+
+.about-card,
+.about-where,
+.about-langs {
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+.about-card {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+}
+
+.about-id {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.about-id > span:last-child {
+  display: grid;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.about-id strong {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.about-id small {
+  font-size: var(--fs-meta);
+  color: var(--muted-foreground);
+}
+
+.about-avatar {
+  position: relative;
+  flex: none;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 2px solid var(--card-line);
+}
+
+.about-statement {
+  font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.15rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+.about-text {
+  max-width: 62ch;
+  color: var(--muted-foreground);
+  line-height: 1.65;
+}
+
+.about-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.about-chips li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.8rem;
+  border: 1.5px solid var(--card-line);
+  border-radius: 999px;
+  font-size: var(--fs-meta);
+  font-weight: 600;
+}
+
+.about-chips-lg li {
+  padding: 0.6rem 1.05rem;
+  font-size: 0.95rem;
+}
+
+.about-chips-lg small {
+  font-size: var(--fs-meta);
+  font-weight: 500;
+  color: var(--muted-foreground);
+}
+
+.about-dot {
+  flex: none;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 999px;
+  background: var(--tone-0);
+}
+
+[data-tone="1"] > .about-dot {
+  background: var(--tone-2);
+}
+
+[data-tone="2"] > .about-dot {
+  background: var(--tone-1);
+}
+
+.about-photo {
+  position: relative;
+  margin: 0;
+  min-height: 22rem;
+  overflow: hidden;
+}
+
+@media (min-width: 900px) {
+  .about-photo {
+    min-height: 26rem;
+  }
+}
+
+.about-photo img {
+  filter: grayscale(1) contrast(1.05);
+}
+
+.about-vbadge {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.7rem 0.4rem;
+  writing-mode: vertical-rl;
+  border: 1.5px solid var(--card-line);
+  border-radius: 999px;
+  background: var(--glass-bg);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.about-vbadge [lang="ja"] {
+  font-family: var(--face-manga);
+  color: var(--accent);
+}
+
+.about-status {
+  position: absolute;
+  left: 1rem;
+  bottom: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: calc(100% - 2rem);
+  padding: 0.5rem 0.9rem;
+  border: 1.5px solid var(--card-line);
+  border-radius: 999px;
+  background: var(--glass-bg);
+  font-size: var(--fs-meta);
+  font-weight: 600;
+}
+
+.about-where {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 0.35rem;
+}
+
+.about-pin {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  margin-bottom: 0.75rem;
+  border-radius: var(--radius-m);
+  background: var(--tone-0-grad);
+  color: var(--tone-ink);
+}
+
+.about-time {
+  position: absolute;
+  top: clamp(1.25rem, 3vw, 2rem);
+  right: clamp(1.25rem, 3vw, 2rem);
+  padding: 0.35rem 0.75rem;
+  border: 1.5px solid var(--card-line);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.about-label {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted-foreground);
+}
+
+.about-where-city {
+  font-size: clamp(1.35rem, 1rem + 1vw, 1.75rem);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.about-where-sub {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--muted-foreground);
+}
+
+.about-langs {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+}
+
+.about-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0 0 1.25rem;
+  overflow: hidden;
+}
+
+.about-stats > div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.3rem;
+  padding: clamp(1.1rem, 2.5vw, 1.75rem);
+  text-align: center;
+}
+
+.about-stats > div:nth-child(odd) {
+  border-right: 1.5px solid var(--card-line);
+}
+
+.about-stats > div:nth-child(-n + 2) {
+  border-bottom: 1.5px solid var(--card-line);
+}
+
+@media (min-width: 768px) {
+  .about-stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .about-stats > div {
+    border-bottom: 0 !important;
+  }
+  .about-stats > div:not(:last-child) {
+    border-right: 1.5px solid var(--card-line);
+  }
+}
+
+.about-stats dt {
+  font-size: var(--fs-meta);
+  color: var(--muted-foreground);
+}
+
+.about-stats dd {
+  margin: 0;
+  font-size: clamp(2rem, 1.4rem + 2vw, 3rem);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.about-focus {
+  display: grid;
+  gap: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .about-focus {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.about-focus-card {
+  display: grid;
+  align-content: start;
+  gap: 0.6rem;
+  padding: clamp(1.25rem, 3vw, 1.75rem);
+}
+
+.about-focus-card h3 {
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.about-focus-card p {
+  color: var(--muted-foreground);
+  line-height: 1.6;
+}
+
+.about-focus-icon {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  margin-bottom: 0.4rem;
+  border-radius: var(--radius-m);
+  background: var(--tone-0-grad);
+  color: var(--tone-ink);
+}
+
+.about-focus-icon[data-tone="1"] {
+  background: var(--tone-1-grad);
+}
+
+.about-focus-icon[data-tone="2"] {
+  background: var(--tone-2-grad);
+}
+
+@media (max-width: 479px) {
+  .about-head {
+    padding-right: 2.5rem;
+  }
+}
+/* ---- Pass 6: footer pill, WhatsApp send, section leads, Objectif kanji */
+
+.g-footer-row {
+  align-items: center;
+  padding: 0.85rem 1.6rem;
+  border: 2px solid var(--card-line);
+  border-top-width: 2px;
+  border-radius: 999px;
+  background: var(--glass-bg);
+  box-shadow: var(--glass-shadow);
+}
+
+@media (max-width: 767px) {
+  .g-footer-row {
+    justify-content: center;
+    text-align: center;
+    border-radius: var(--radius-l);
+  }
+}
+
+.btn.c-wa {
+  border-color: var(--whatsapp);
+  background: var(--whatsapp);
+  color: var(--on-accent);
+}
+
+.btn.c-wa:hover {
+  background: color-mix(in srgb, var(--whatsapp) 88%, var(--card-line));
+}
+
+/* Skills lead: same sans, muted voice as the other section leads. */
+.g-section .lead {
+  font-family: inherit;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+  max-width: 62ch;
+}
+
+.obj-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.obj-kan {
+  position: absolute;
+  top: 0.5rem;
+  right: 1rem;
+  font-size: clamp(3.5rem, 9vw, 7rem);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--accent);
+  opacity: 0.09;
+  pointer-events: none;
+}
+
+.obj-card > :not(.obj-kan) {
+  position: relative;
 }

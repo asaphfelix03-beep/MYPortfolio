@@ -16,6 +16,9 @@ export function Objective() {
     <section id="objectif" className="g-section" aria-labelledby="objectif-title">
       <div className="g-container">
         <div className="glass obj-card" data-reveal="">
+          <span className="obj-kan" lang="ja" aria-hidden>
+            目標
+          </span>
           <span className="obj-icon" aria-hidden>
             <Target size={26} />
           </span>

@@ -26,7 +26,7 @@ export function GlassFooter() {
     <footer className="g-footer">
       <div className="g-footer-art" aria-hidden>
         <Skyline />
-        <p className="g-wordmark g-wordmark-outline">{site.name.split(" ")[0]}</p>
+        <p className="g-wordmark g-wordmark-solid">{site.name.split(" ")[0]}</p>
         <p className="g-footer-kan" lang="ja">
           セキュリティ ・ コートジボワール
         </p>
