@@ -1,4 +1,4 @@
-import { ArrowRight, GraduationCap, Target } from "lucide-react";
+import { ArrowRight, Briefcase, GraduationCap, Target } from "lucide-react";
 import { site } from "@/lib/site";
 import { SecPill } from "./section-head";
 
@@ -10,8 +10,9 @@ export function Objective() {
   const points = [
     { Icon: Target, label: "Domaines visés", value: "Analyse de données, cybersécurité" },
     { Icon: GraduationCap, label: "Formation", value: `${site.level}, ${site.school.short} ${site.school.city}` },
+    { Icon: Briefcase, label: "Recherche actuelle", value: site.availability.short },
   ];
-  const words = site.availability.sentence.split(" ");
+  const words = site.objective.split(" ");
   return (
     <section id="objectif" className="g-section" aria-labelledby="objectif-title">
       <div className="g-container">

@@ -27,6 +27,9 @@ export const site = {
     /** Follows the word "Disponible" in the hero's bottom line. */
     after: "pour un stage",
   },
+  /** The career goal stated in the Objectif section, beyond the internship. */
+  objective:
+    "Protéger les systèmes et fiabiliser les données, pour aider les équipes à détecter les menaces et à décider sur des faits.",
   email: "asaphfelix02@gmail.com",
   phone: { display: "+225 01 53 06 91 11", href: "tel:+2250153069111" },
   links: {
