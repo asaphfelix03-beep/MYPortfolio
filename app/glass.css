@@ -2621,8 +2621,9 @@ html.motion .hero-track[data-arrived] .hero-scroll {
   .about-row-1 {
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   }
+  /* same split as row 1 so every card edge lines up */
   .about-row-2 {
-    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   }
 }
 
@@ -2703,12 +2704,20 @@ html.motion .hero-track[data-arrived] .hero-scroll {
   font-weight: 600;
 }
 
+/* languages: one full-width row each, level aligned right */
+.about-chips-lg {
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
 .about-chips-lg li {
-  padding: 0.6rem 1.05rem;
-  font-size: 0.95rem;
+  display: flex;
+  padding: 0.75rem 1.1rem;
+  font-size: 1rem;
 }
 
 .about-chips-lg small {
+  margin-left: auto;
   font-size: var(--fs-meta);
   font-weight: 500;
   color: var(--muted-foreground);
